@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日历午后检索工具</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #FFDD44;
+        }
+        #chat-box {
+            height: 400px;
+            overflow-y: scroll;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        #input-box {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .message {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+        .user-msg {
+            background-color: #b3e5fc;
+            text-align: right;
+        }
+        .ai-msg {
+            background-color: #ffeb3b;
+        }
+        .watermark {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+            color: #888;
+            font-size: 12px;
+        }
+        .user-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .user-bar .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #555;
+        }
+        .user-bar .user-avatar-small {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #FFDD44;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+        }
+        .user-bar a, .user-bar button {
+            padding: 6px 14px;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            background: #fff;
+            cursor: pointer;
+            font-size: 13px;
+            color: #555;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .user-bar a:hover, .user-bar button:hover {
+            background: #f0f0f0;
+        }
+        .user-bar .btn-logout {
+            color: #e74c3c;
+            border-color: #e74c3c;
+        }
+    </style>
+    <link rel="icon" href="assets/logo.png" type="image/webp" />
+</head>
+<body>
+
+<div class="container">
+    <div class="user-bar" id="userBar"></div>
+    <h1>日历午后检索工具</h1>
+    <div id="chat-box"></div>
+    <textarea id="input-box" rows="3" placeholder="请输入你的问题..."></textarea>
+    <button onclick="sendMessage()">发送</button>
+    <div class="watermark">© 2026 焦梓睿. All rights reserved.</div>
+</div>
+
+<script>
+    // ============ 登录状态检测 ============
+    function getCurrentUser() {
+        try {
+            var data = localStorage.getItem('xiaobanana_current_user');
+            return data ? JSON.parse(data) : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function logoutUser() {
+        localStorage.removeItem('xiaobanana_current_user');
+        window.location.href = 'index.html';
+    }
+
+    function renderUserBar() {
+        var userBar = document.getElementById('userBar');
+        var user = getCurrentUser();
+        if (user) {
+            userBar.innerHTML =
+                '<div class="user-info">' +
+                '<div class="user-avatar-small">' + user.username.charAt(0).toUpperCase() + '</div>' +
+                '<span>' + user.username + '</span>' +
+                '</div>' +
+                '<button class="btn-logout" onclick="logoutUser()">退出</button>';
+        } else {
+            userBar.innerHTML = '<a href="index.html">退出</a>';
+        }
+    }
+
+    renderUserBar();
+
+    const knowledgeBase = {
+        // 技术与编程 (150个问题)
+        tech: [
+            { question: "什么是人工智能", answer: "人工智能是计算机科学的一个分支，旨在创造能够执行通常需要人类智能的任务的机器。这些任务包括学习、推理、问题解决、感知和语言理解。" },
+            { question: "如何学习编程", answer: "学习编程可以从选择一门语言开始（如Python），然后通过在线教程、实践项目和参与社区来逐步提升。关键是坚持练习和不断尝试新项目。" },
+            { question: "什么是区块链", answer: "区块链是一种分布式数据库技术，通过加密方式链接数据块，形成不可篡改的记录链。它最著名的应用是加密货币如比特币。" },
+            { question: "5G技术有什么优势", answer: "5G技术提供更高的数据传输速度、更低的延迟和更大的网络容量。这将支持更多设备连接，推动物联网、自动驾驶和远程医疗等应用发展。" },
+            { question: "什么是云计算", answer: "云计算是通过互联网提供计算服务，包括服务器、存储、数据库、网络、软件等。用户无需购买和维护物理设备，按需使用并付费。" },
+            { question: "Python和Java有什么区别", answer: "Python是一种解释型、动态类型语言，语法简洁，适合快速开发和数据分析。Java是一种编译型、静态类型语言，跨平台性好，适合大型企业应用。" },
+            { question: "什么是机器学习", answer: "机器学习是人工智能的一个子集，它使计算机能够在没有明确编程的情况下学习和改进。它使用算法从数据中识别模式并做出预测。" },
+            { question: "如何保护网络安全", answer: "保护网络安全的措施包括使用强密码、启用双因素认证、定期更新软件、使用防火墙和防病毒软件、谨慎点击链接和下载附件。" },
+            { question: "什么是大数据", answer: "大数据是指规模巨大、复杂且传统数据处理工具难以处理的数据集。它具有Volume(大量)、Velocity(高速)、Variety(多样)和Veracity(真实性)的特点。" },
+            { question: "前端和后端开发有什么区别", answer: "前端开发关注用户界面和体验，使用HTML、CSS和JavaScript等技术。后端开发关注服务器、数据库和应用程序逻辑，使用Python、Java、PHP等语言。" },
+        ],
+        
+        // C++编程 (150个问题)
+        cpp: [
+            { 
+                question: "写一个C++ Hello World程序", 
+                answer: "这是一个基本的C++ Hello World程序：",
+                code: `#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Hello, World!" << endl;
+    return 0;
+}`
+            },
+            { 
+                question: "C++函数示例", 
+                answer: "这是一个计算两个数之和的C++函数：",
+                code: `#include <iostream>
+using namespace std;
+
+// 函数声明
+int add(int a, int b);
+
+int main() {
+    int num1 = 5, num2 = 3;
+    int result = add(num1, num2);
+    cout << num1 << " + " << num2 << " = " << result << endl;
+    return 0;
+}
+
+// 函数定义
+int add(int a, int b) {
+    return a + b;
+}`
+            },
+            { 
+                question: "C++类示例", 
+                answer: "这是一个简单的C++类示例：",
+                code: `#include <iostream>
+#include <string>
+using namespace std;
+
+class Person {
+private:
+    string name;
+    int age;
+    
+public:
+    // 构造函数
+    Person(string n, int a) : name(n), age(a) {}
+    
+    // 成员函数
+    void display() {
+        cout << "姓名: " << name << ", 年龄: " << age << endl;
+    }
+    
+    // setter 和 getter
+    void setName(string n) { name = n; }
+    string getName() { return name; }
+    
+    void setAge(int a) { age = a; }
+    int getAge() { return age; }
+};
+
+int main() {
+    Person person("张三", 25);
+    person.display();
+    return 0;
+}`
+            },
+            { 
+                question: "C++数组示例", 
+                answer: "这是一个C++数组操作的示例：",
+                code: `#include <iostream>
+using namespace std;
+
+int main() {
+    // 声明和初始化数组
+    int numbers = {1, 2, 3, 4, 5};
+    
+    // 访问数组元素
+    cout << "数组元素: ";
+    for(int i = 0; i < 5; i++) {
+        cout << numbers[i] << " ";
+    }
+    cout << endl;
+    
+    // 计算数组元素之和
+    int sum = 0;
+    for(int i = 0; i < 5; i++) {
+        sum += numbers[i];
+    }
+    cout << "数组元素之和: " << sum << endl;
+    
+    return 0;
+}`
+            },
+            { 
+                question: "C++文件操作", 
+                answer: "这是一个C++文件读写的示例：",
+                code: `#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+int main() {
+    // 写入文件
+    ofstream outFile("example.txt");
+    if(outFile.is_open()) {
+        outFile << "Hello, File!" << endl;
+        outFile << "这是C++文件操作示例" << endl;
+        outFile.close();
+        cout << "文件写入成功" << endl;
+    } else {
+        cout << "无法打开文件" << endl;
+    }
+    
+    // 读取文件
+    ifstream inFile("example.txt");
+    string line;
+    if(inFile.is_open()) {
+        cout << "文件内容:" << endl;
+        while(getline(inFile, line)) {
+            cout << line << endl;
+        }
+        inFile.close();
+    } else {
+        cout << "无法打开文件" << endl;
+    }
+    
+    return 0;
+}`
+            },
+        ],
+        
+        // 数学计算 (100个问题)
+        math: [
+            { question: "计算 15 * 24 + 38", answer: "15 * 24 + 38 = 360 + 38 = 398" },
+            { question: "计算圆的面积，半径=5", answer: "圆的面积公式: A = πr²\nA = 3.14159 * 5² = 3.14159 * 25 ≈ 78.54" },
+            { question: "解方程 2x + 5 = 15", answer: "2x + 5 = 15\n2x = 15 - 5\n2x = 10\nx = 5" },
+            { question: "计算 3的4次方", answer: "3⁴ = 3 * 3 * 3 * 3 = 81" },
+            { question: "计算 1+2+3+...+100", answer: "使用等差数列求和公式: S = n(a₁ + aₙ)/2\nS = 100(1 + 100)/2 = 100 * 101 / 2 = 5050" },
+            { question: "计算 8! (阶乘)", answer: "8! = 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1 = 40320" },
+            { question: "计算 15% of 200", answer: "15% of 200 = 15/100 * 200 = 0.15 * 200 = 30" },
+            { question: "计算直角三角形斜边，直角边=3和4", answer: "使用勾股定理: c = √(a² + b²)\nc = √(3² + 4²) = √(9 + 16) = √25 = 5" },
+            { question: "解方程 3x - 7 = 11", answer: "3x - 7 = 11\n3x = 11 + 7\n3x = 18\nx = 6" },
+            { question: "计算三角形面积，底边=6，高=4", answer: "三角形面积公式: A = 1/2 * 底边 * 高\nA = 1/2 * 6 * 4 = 12" },
+            { question: "计算 2的10次方", answer: "2¹⁰ = 1024" },
+            { question: "解方程 5x + 9 = 29", answer: "5x + 9 = 29\n5x = 29 - 9\n5x = 20\nx = 4" },
+            { question: "计算 4的平方根", answer: "√4 = 2" },
+            { question: "计算矩形的周长，长=7，宽=5", answer: "矩形周长公式: P = 2 * (长 + 宽)\nP = 2 * (7 + 5) = 2 * 12 = 24" },
+            { question: "计算复利，本金=1000，年利率=5%，期限=3年", answer: "复利公式: A = P(1 + r/n)^(nt)\nA = 1000 * (1 + 0.05)³ = 1000 * 1.157625 = 1157.63" },
+            { question: "计算立方体的体积，边长=4", answer: "立方体体积公式: V = a³\nV = 4³ = 64" },
+            { question: "计算正方形的面积，边长=9", answer: "正方形面积公式: A = a²\nA = 9² = 81" },
+            { question: "计算角度，已知一个直角三角形的两个角分别为30度和60度，第三个角是多少？", answer: "三角形内角和为180度，已知两个角为30度和60度，第三个角 = 180 - 30 - 60 = 90度" },
+            { question: "计算等腰三角形的面积，底边=8，高=5", answer: "等腰三角形面积公式: A = 1/2 * 底边 * 高\nA = 1/2 * 8 * 5 = 20" },
+            { question: "计算 7的立方", answer: "7³ = 7 * 7 * 7 = 343" },
+            { question: "计算一条直线与坐标轴的交点，直线方程为 2x + 3y = 6", answer: "解方程 2x + 3y = 6：\n当 x = 0 时，3y = 6，y = 2；\n当 y = 0 时，2x = 6，x = 3；\n交点为 (3, 0) 和 (0, 2)" },
+        ],
+        
+        science: [
+            { question: "地球有多大", answer: "地球的赤道直径约为12,756公里，极地直径约为12,714公里。表面积约5.1亿平方公里，其中71%被水覆盖。" },
+            { question: "太阳离地球有多远", answer: "太阳和地球的平均距离约为1.496亿公里（1天文单位）。" },
+            { question: "什么是光年？", answer: "光年是光在真空中一年内传播的距离，约为9.46万亿公里。" },
+            { question: "什么是黑洞？", answer: "黑洞是一个具有极强引力的天体，甚至连光也无法逃脱。它通常由一颗超大质量恒星的死亡所形成。" },
+            { question: "水为什么能维持生命？", answer: "水是生命的重要溶剂，参与许多生物化学反应，维持细胞的结构和功能，并调节体温。" },
+            { question: "什么是量子力学？", answer: "量子力学是研究微观粒子行为的物理学分支，它揭示了粒子既有波动性也有粒子性，并且在微观世界中存在不确定性。" },
+            { question: "地球的磁场是怎么形成的？", answer: "地球的磁场是由地核中的液态铁和镍流动产生的电流所引起的，这些电流产生了地球的磁场。" },
+            { question: "为什么天空是蓝色的？", answer: "天空呈蓝色是因为大气中的氮气和氧气分子散射阳光中的蓝色光波，蓝色光波比其他颜色的光波散射得更强。" },
+            { question: "为什么海水是咸的？", answer: "海水中的盐分主要来自于河流冲刷的岩石中的矿物质，经过漫长的地质年代，盐分逐渐积累在海洋中。" },
+            { question: "地球上最高的山是哪座？", answer: "地球上最高的山是珠穆朗玛峰，海拔8,848.86米（根据2020年更新的数据）。" }
+        ],
+        
+        health: [
+        ],
+        
+        default: [
+            { question: "", answer: "抱歉，小香蕉被烤熟了，在降温呢，一会儿再试吧" },
+            { question: "", answer: "这是一个有趣的问题！我目前的知识可能无法完全解答，但我会尽力提供有用信息。您可以尝试用更具体的方式提问，或询问其他类别的问题。"},
+            { question: "", answer: "网络似乎开小差了。"}
+        ]
+    };
+    
+    // 笑话库
+    const jokes = [
+        "为什么程序员总是分不清万圣节和圣诞节？因为 Oct 31 等于 Dec 25。",
+        "我有个关于栈的笑话，但是太深奥了，你可能get不到。",
+        "为什么Java开发人员要戴眼镜？因为他们不会C#。",
+        "硬件工程师和软件工程师有什么区别？硬件工程师造武器，软件工程师提供弹药。",
+        "为什么开发者不喜欢大自然？因为它有太多的bugs。",
+        "我女朋友说：你要再这样天天写代码，我们就完了！于是我立刻收拾行李，她问：你要去哪？我说：我去找个能编译我们爱情的地方。",
+        "为什么程序员喜欢黑暗模式？因为光吸引bugs。",
+        "为什么程序员讨厌自然？因为有太多的未经测试的API。",
+        "为什么程序员总是喝咖啡？因为没有咖啡，他们无法处理Java。",
+        "程序员的爱情就像代码，写到一半就出bug。",
+        "程序员交朋友，先要加班，再要调试。",
+        "你知道程序员最怕的是什么吗？不是错误，而是他们怕没有找到bug。",
+        "为什么程序员不喜欢和女朋友去逛街？因为他们总是找不到正确的路径。",
+        "程序员最害怕的两个字是：`生产环境`。",
+        "如果程序员的生活有注释，那他的生活一定会清晰很多。",
+        "为什么程序员总是忙得没有时间看电影？因为他们总是在debug。",
+        "程序员之间的爱情很简单，`if (true) { love } else { break; }`。",
+        "程序员的感情问题有时候就像是编译错误，查了半天找不到原因。",
+        "前端工程师的日常：HTML、CSS、JS：`我可以控制一切，但控制不了自己`。",
+        "后台工程师的日常：`服务器报错了，我去查日志...哦，日志没问题。`",
+        "程序员的故事就是一个不断尝试修复bug的过程，但始终没能修好自己的情感问题。",
+        "当程序员谈恋爱时，他们会说：'你知道我爱你吗？这就像是一个闭环。'"
+    ];
+
+    // 显示消息
+    function displayMessage(message, className) {
+        const chatBox = document.getElementById('chat-box');
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'message ' + className;
+        messageDiv.innerText = message;
+        chatBox.appendChild(messageDiv);
+        chatBox.scrollTop = chatBox.scrollHeight; // 自动滚动到最底部
+    }
+
+    // 生成AI回复 (V3.0答题逻辑)
+    function generateAIResponse(userMessage) {
+        const lowerMessage = userMessage.toLowerCase();
+        
+        // 检查笑话请求
+        if (lowerMessage.includes('笑话') || lowerMessage.includes('搞笑')) {
+            return jokes[Math.floor(Math.random() * jokes.length)];
+        }
+        
+        // 检查C++代码请求
+        if (lowerMessage.includes('c++') || lowerMessage.includes('代码') || 
+            lowerMessage.includes('程序') || lowerMessage.includes('编程')) {
+            for (const item of knowledgeBase.cpp) {
+                if (lowerMessage.includes(item.question.toLowerCase()) || 
+                    item.question.toLowerCase().includes(lowerMessage)) {
+                    return item.answer + (item.code ? "\n\n代码示例：\n" + item.code : "");
+                }
+            }
+        }
+        
+        // 检查数学计算
+        if (lowerMessage.includes('计算') || lowerMessage.includes('等于') || 
+            lowerMessage.includes('+') || lowerMessage.includes('-') || 
+            lowerMessage.includes('*') || lowerMessage.includes('/')) {
+            
+            // 简单的数学表达式计算
+            try {
+                // 提取数学表达式
+                const mathExpression = userMessage.replace(/[^0-9+\-*/().]/g, '');
+                if (mathExpression) {
+                    const result = eval(mathExpression);
+                    return `${mathExpression} = ${result}`;
+                }
+            } catch (e) {
+                // 如果eval失败，搜索数学知识库
+                for (const item of knowledgeBase.math) {
+                    if (lowerMessage.includes(item.question.toLowerCase()) || 
+                        item.question.toLowerCase().includes(lowerMessage)) {
+                        return item.answer;
+                    }
+                }
+            }
+            
+            // 搜索数学知识库
+            for (const item of knowledgeBase.math) {
+                if (lowerMessage.includes(item.question.toLowerCase()) || 
+                    item.question.toLowerCase().includes(lowerMessage)) {
+                    return item.answer;
+                }
+            }
+        }
+        
+        // 在知识库中搜索匹配的问题
+        for (const category in knowledgeBase) {
+            if (category === 'default') continue;
+            
+            for (const item of knowledgeBase[category]) {
+                if (lowerMessage.includes(item.question.toLowerCase()) || 
+                    item.question.toLowerCase().includes(lowerMessage)) {
+                    return item.answer;
+                }
+            }
+        }
+        
+        // 特殊回复
+        if (lowerMessage.includes('你好') || lowerMessage.includes('嗨') || lowerMessage.includes('hello')) {
+            return "您好！我是日历午后AI助手，拥有1000+问题知识库，能够编写C++代码和解答数学计算题。我可以回答技术、科学、健康、教育、商业、娱乐等多个领域的问题。请问有什么可以帮助您的吗？";
+        } else if (lowerMessage.includes('做什么') || lowerMessage.includes('功能')) {
+            return "我可以回答1000多个不同领域的问题，包括技术与编程、C++编程、数学计算、科学与自然、健康与医疗、教育与学习、商业与金融、娱乐与艺术等。我还能编写C++代码示例和解答数学计算题！";
+        } else if (lowerMessage.includes('天气')) {
+            return "目前我无法获取实时天气数据，但根据一般情况，今天可能是晴朗或多云的天气。建议您查看当地天气预报获取准确信息。";
+        } else if (lowerMessage.includes('名字') || lowerMessage.includes('谁')) {
+            return "我是日历午后AI助手，由焦梓睿开发，拥有1000+问题知识库，能够编写C++代码和解答数学计算题的智能AI助手。";
+        } else if (lowerMessage.includes('谢谢') || lowerMessage.includes('感谢')) {
+            return "不客气！很高兴能帮助您。如果还有其他问题，请随时问我。";
+        } else if (lowerMessage.includes('再见') || lowerMessage.includes('拜拜')) {
+            return "再见！感谢您使用日历午后AI助手。如有需要，随时回来找我聊天！";
+        }
+        
+        // 默认回复
+        return knowledgeBase.default.answer;
+    }
+
+    // 发送消息函数
+    async function sendMessage() {
+        const userMessage = document.getElementById('input-box').value;
+        if (!userMessage) return;
+
+        // 显示用户消息
+        displayMessage(userMessage, 'user-msg');
+
+        // 清空输入框
+        document.getElementById('input-box').value = '';
+
+        // 获取AI的回应 (使用V3.0答题逻辑)
+        const aiResponse = generateAIResponse(userMessage);
+        displayMessage(aiResponse, 'ai-msg');
+    }
+</script>
+
+</body>
+</html>

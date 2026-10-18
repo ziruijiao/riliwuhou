@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小香蕉AI助手 - 合规提示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* 合规提示弹窗专属样式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 9999;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .compliance-modal {
+            width: 100%;
+            max-width: 650px;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 40px 35px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            animation: scaleIn 0.4s ease-out;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-icon {
+            font-size: 52px;
+            background: linear-gradient(135deg, #00b4db, #0083b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            margin-bottom: 15px;
+            animation: glow 2s infinite alternate;
+        }
+
+        .modal-header h2 {
+            font-size: 28px;
+            color: #fff;
+        }
+
+        .modal-content {
+            background: rgba(0, 180, 219, 0.1);
+            border: 1px solid rgba(0, 180, 219, 0.25);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            font-size: 17px;
+            color: #e0f7fa;
+        }
+
+        .modal-content p {
+            margin-bottom: 15px;
+        }
+
+        .highlight-tip {
+            color: #ff9966;
+            font-weight: 600;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal-button {
+            padding: 12px 35px;
+            background: linear-gradient(135deg, #00b4db, #0083b0);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .modal-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 180, 219, 0.4);
+        }
+
+        .modal-button-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #00b4db;
+            border: 1px solid #00b4db;
+        }
+
+        .modal-button-secondary:hover {
+            background: #00b4db;
+            color: white;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00b4db; }
+            to { text-shadow: 0 0 20px #0083b0, 0 0 30px #00b4db; }
+        }
+
+        @media (max-width: 768px) {
+            .compliance-modal {
+                padding: 25px 20px;
+            }
+
+            .modal-header h2 {
+                font-size: 22px;
+            }
+
+            .modal-content {
+                padding: 18px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 合规提示弹窗 -->
+    <div class="modal-overlay" id="complianceModal">
+        <div class="compliance-modal">
+            <div class="modal-header">
+                <div class="modal-icon">⚠️</div>
+                <h2>服务合规提示</h2>
+            </div>
+            <div class="modal-content">
+                <p>尊敬的用户：</p>
+                <p>本平台生成式大模型功能尚未完成国内备案与安全评估，暂不对境内用户开放使用。为保障合规访问，建议您使用平台<span class="highlight-tip">【全网信息检索 / 知识库资料查询】</span>工具，该功能仅做公开信息原文检索与来源整理，不属于生成式人工智能服务，可正常合规使用。</p>
+            </div>
+            <div class="modal-actions">
+                <a href="smallbanana3.html" class="modal-button">确定</a>
+                <a href="index.html" class="modal-button modal-button-secondary">返回首页</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

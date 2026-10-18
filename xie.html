@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用户协议 - 日历午后检索工具</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f7f8fa;color:#333;line-height:1.65;padding:20px 16px;max-width:800px;margin:0 auto;}
+h1{font-size:22px;text-align:center;margin-bottom:24px;color:#1a1a1a;}
+h2{font-size:17px;margin:22px 0 10px;color:#222;}
+p{margin-bottom:12px;font-size:15px;color:#444;}
+ul,ol{padding-left:1.5rem;margin:0.75rem 0 1rem;}
+li{margin-bottom:0.5rem;font-size:15px;color:#444;}
+strong{font-weight:600;}
+blockquote{border-left:4px solid #cbd5e1;padding:0.75rem 1rem;background:#f1f5f9;margin:1rem 0;color:#475569;}
+.content{background:#fff;padding:24px;border-radius:12px;box-shadow:0 1px 4px #00000012;}
+.footer-note{margin-top:24px;text-align:center;font-size:13px;color:#888;}
+</style>
+    <link rel="icon" href="assets/logo.png" type="image/webp" />
+</head>
+<body>
+<div class="content" id="mainContent">
+<!-- JS会把协议内容渲染到这里，运营只修改下方JS里的MARKDOWN_CONTENT字符串 -->
+</div>
+<script src="assets/vendor/marked/marked.min.js"></script>
+<script>
+/* ========== 运营修改协议只编辑这个字符串即可 ==========
+使用Markdown语法，修改完成刷新页面就生效，不要改动其他JS、CSS、HTML结构
+*/
+const MARKDOWN_CONTENT = `# 用户协议
+> 生效日期：2026‑08‑18
+
+欢迎使用**日历午后检索工具**服务。
+访问、浏览、使用本站服务，即代表您同意本用户协议全部条款。
+
+## 一、服务说明
+本网站为纯前端本地知识库检索工具，**不提供生成式大模型AI服务**。
+提供能力包含本地内置知识库查询、简单数学运算、跳转至公开第三方搜索引擎。
+本项目仅供个人非商业学习查阅使用。
+
+## 二、账号相关说明
+- 所有页面访问无需账号，直接公开访问。
+
+## 三、用户行为规范
+使用本站禁止执行以下行为：
+- 输入、传播违法、色情、暴力、赌博、反动、侵权类内容；
+- 逆向破解、篡改本网站前端源码，二次封装对外提供公共服务；
+- 使用脚本、爬虫批量访问本页面；
+- 将本项目服务直接用于商业产品。
+
+输入违规内容会触发内置内容拦截，请您主动停止违规操作。
+## 四、未成年信息收集
+- 本网站不收集任何用户个人信息。
+## 五、知识产权
+- 网站界面、前端代码、内置知识库的著作权归焦梓睿所有。
+- 允许个人本地学习查阅源代码；**禁止未经许可二次分发、重新封装对外公开提供服务。**
+
+## 六、免责声明
+1. 本地知识库内容仅作为参考，不保证信息绝对准确，不构成医疗、法律、金融等专业建议。
+2. 聊天对话历史仅保存在浏览器本地 localStorage，本项目无后端服务器接收、存储任何用户输入内容。清除浏览器缓存会丢失本地对话记录。
+3. 因本地浏览器环境故障、缓存清理造成的数据丢失，项目不承担责任。
+4. 项目作者有权随时调整、下线本网站，不承诺永久不间断服务。
+5. 用户违规使用本网站产生的全部责任，由使用者本人自行承担。
+
+## 七、协议修改
+项目作者可更新本用户协议；页面更新发布即视为生效，继续使用本网站视为接受新版协议。
+
+## 八、法律管辖
+本协议适用中华人民共和国法律。
+
+> © 2026 焦梓睿 日历午后项目
+`;
+
+// 下面代码请勿修改，负责解析markdown渲染页面
+marked.setOptions({
+    gfm:true,
+    breaks:true
+});
+document.getElementById('mainContent').innerHTML = marked.parse(MARKDOWN_CONTENT);
+</script>
+</body>
+</html>

@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>超级日历午后手机版-V3.1</title>
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/vendor/highlight/styles/github.min.css">
+    <script src="assets/vendor/highlight/highlight.min.js"></script>
+    <script src="assets/vendor/highlight/languages/cpp.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #22262b, #333940, #444b53);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+        .container {
+            width: 100%;
+            max-width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 98vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #22262b, #333940);
+            color: white;
+            padding: 18px 12px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .logo {
+            font-size: 32px;
+            background: linear-gradient(135deg, #d0d8e0, #a8b2bd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+        .header-content h1 {
+            font-size: 24px;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+        .header-content p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        .capabilities {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .capability {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #4cd964;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .main-content {
+            flex: 1;
+            overflow: hidden;
+        }
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 12px;
+            background-color: white;
+        }
+        .suggestion {
+            background-color: #f0f2f5;
+            border: 1px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 6px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .suggestion:hover {
+            background-color: #e4e6e9;
+            transform: translateY(-2px);
+        }
+        .chat-container {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background-color: #fafafa;
+            /* 拉长对话框高度，占满剩余屏幕 */
+            min-height: 0;
+        }
+        .message {
+            max-width: 90%;
+            padding: 14px;
+            border-radius: 16px;
+            line-height: 1.6;
+            position: relative;
+            animation: fadeIn 0.4s ease-out;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .user-message {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #22262b, #333940);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        .bot-message {
+            align-self: flex-start;
+            background-color: white;
+            color: #333;
+            border-bottom-left-radius: 5px;
+            border: 1px solid #e0e0e0;
+        }
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .message-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            object-fit: cover;
+        }
+        .user-avatar {
+            background: linear-gradient(135deg, #a8b2bd, #8899aa);
+            color: white;
+        }
+        .bot-avatar {
+            background: linear-gradient(135deg, #22262b, #333940);
+            color: white;
+        }
+        .message-sender {
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .message-text {
+            font-size: 14px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+        .message-time {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 6px;
+            text-align: right;
+        }
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 8px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .calculation-result {
+            background: #f0f8ff;
+            border: 1px solid #cce5ff;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 8px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+        .block-tip {
+            background: #f8d7da;
+            color: #721c24;
+            border:1px solid #f5c6cb;
+            padding:10px 14px;
+            border-radius:8px;
+            margin:6px 0;
+        }
+        .input-container {
+            display: flex;
+            padding: 12px;
+            background-color: white;
+            border-top: 1px solid #e0e0e0;
+            gap: 10px;
+        }
+        .message-input {
+            flex: 1;
+            padding: 14px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 22px;
+            background-color: #f8f9fa;
+            font-size: 15px;
+            outline: none;
+        }
+        .message-input:focus {
+            border-color: #8899aa;
+            box-shadow: 0 0 0 2px rgba(136, 153, 170, 0.2);
+            background-color: white;
+        }
+        .send-button {
+            background: linear-gradient(135deg, #22262b, #333940);
+            color: white;
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(34, 38, 43, 0.3);
+        }
+        .send-button:active {
+            transform: scale(0.98);
+        }
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        .action-button {
+            background-color: #f0f2f5;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #555;
+        }
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background-color: white;
+            padding: 14px;
+            border-radius: 16px;
+            border-bottom-left-radius: 5px;
+            margin-bottom: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        .typing-dots {
+            display: flex;
+            gap: 5px;
+        }
+        .typing-dots span {
+            height: 9px;
+            width: 9px;
+            background-color: #999;
+            border-radius: 50%;
+            display: block;
+            animation: typing 1.2s infinite ease-in-out;
+        }
+        .typing-dots span:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+        @keyframes typing {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .expand-btn {
+            margin-top: 10px;
+            padding: 6px 16px;
+            border: 1px solid #8899aa;
+            border-radius: 15px;
+            background: transparent;
+            color: #667788;
+            cursor: pointer;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 已移除user-bar退出栏 -->
+        <div class="header">
+            <div class="logo">日历午后++</div>
+            <div class="header-content">
+                <h1>超级日历午后手机版V3.1</h1>
+                <p>作者：焦梓睿</p>
+                <div class="status">
+                    <div class="status-dot"></div>
+                    <span>已就绪</span>
+                </div>
+            </div>
+        </div>
+        <div class="main-content">
+            <!-- 完全删除侧边栏sidebar -->
+            <div class="chat-area">
+                <div class="suggestions">
+                    <div class="suggestion" data-msg="你好啊">打招呼</div>
+                    <div class="suggestion" data-msg="半径6的圆面积是多少"> 几何计算</div>
+                    <div class="suggestion" data-msg="讲一个程序员笑话">编程笑话</div>
+                </div>
+                <div class="chat-container" id="chatContainer">
+                    <div class="message bot-message">
+                        <div class="message-header">
+                            <img class="message-avatar bot-avatar" src="https://picui.ogmua.cn/s1/2026/08/08/6a772ba596015.webp">
+                            <div class="message-sender">超级日历午后</div>
+                        </div>
+                            <div class="message-text">欢迎使用超级日历午后手机版V3.1（作者：焦梓睿）。<br>支持：数学计算、本地知识查询与联网检索。<br>直接输入问题即可。</div>
+                        <div class="message-time" id="initialTime">刚刚</div>
+                    </div>
+                    <div class="typing-indicator" id="typingIndicator">
+                        <div class="message-header">
+                            <img class="message-avatar bot-avatar" src="https://picui.ogmua.cn/s1/2026/08/08/6a772ba596015.webp">
+                            <div class="message-sender">超级日历午后</div>
+                        </div>
+                        <div class="typing-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-container">
+                    <div class="action-buttons">
+                        <button class="action-button" id="searchWebButton" title="手动联网搜索当前输入">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <!-- 已删除黑夜模式切换按钮themeButton -->
+                    </div>
+                    <!-- 输入框占满剩余宽度，无空隙 -->
+                    <input type="text" class="message-input" id="messageInput" placeholder="输入数学题、编程问题、知识问答，本地优先，无匹配自动联网搜索">
+                    <button class="send-button" id="sendButton">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+     // ====================== 全局状态管理（移除darkMode相关） ======================
+    const GLOBAL_STATE = {
+        chatHistory: [],
+        searchCache: new Map(),
+        darkMode: false, // 永久关闭深色模式，删除本地存储读取
+        user: null,
+        enableWebSearch: localStorage.getItem("enableWebSearch") !== "0"
+    };
+    // 敏感词拦截库（补充金融违规词）
+    const SENSITIVE_WORDS = [
+        "医疗治病", "药方", "偏方", "癌症治疗", "特效药", "医美整形",
+        "色情", "赌博", "毒品", "翻墙", "反动", "暴力", "枪械",
+        "色情网站", "彩票作弊", "非法贷款", "破解", "外挂",
+        "药品处方", "诊疗", "看病", "肿瘤治愈", "内幕股票", "稳赚理财"
+    ];
+    // ====================== 持久化工具（删除深色模式相关函数） ======================
+    const StorageUtil = {
+        saveChatHistory(list) {
+            localStorage.setItem("calendarChatHistory", JSON.stringify(list));
+        },
+        loadChatHistory() {
+            const str = localStorage.getItem("calendarChatHistory");
+            return str ? JSON.parse(str) : [];
+        },
+        saveUser(userObj) {
+            localStorage.setItem("xiaobanana_current_user", JSON.stringify(userObj));
+        },
+        getUser() {
+            const data = localStorage.getItem("xiaobanana_current_user");
+            return data ? JSON.parse(data) : null;
+        },
+        logout() {
+            localStorage.removeItem("xiaobanana_current_user");
+            window.location.href = "index.html";
+        },
+        setWebSearchSwitch(flag) {
+            GLOBAL_STATE.enableWebSearch = flag;
+            localStorage.setItem("enableWebSearch", flag ? "1" : "0");
+        }
+    };
+    GLOBAL_STATE.chatHistory = StorageUtil.loadChatHistory();
+    GLOBAL_STATE.user = StorageUtil.getUser();
+    // 敏感词检测工具
+    const SensitiveFilter = {
+        check(text) {
+            const lower = text.toLowerCase();
+            for(let w of SENSITIVE_WORDS) {
+                if(lower.includes(w)) {
+                    return { hit:true, word:w };
+                }
+            }
+            return { hit:false, word:"" };
+        }
+    };
+    // ====================== 中文分词工具 ======================
+    const SegUtil = {
+        segmentWord(text) {
+            let words = [];
+            try {
+                const seg = new Intl.Segmenter('zh', { granularity: 'word' });
+                for(const {segment, isWordLike} of seg.segment(text)) {
+                    const s = segment.trim();
+                    if(s && s.length > 0 && isWordLike) words.push(s);
+                }
+            } catch(e) {
+                words = text.replace(/\s/g,"").split("");
+            }
+            return [...new Set(words)];
+        },
+        segmentNgram(text) {
+            const clean = text.replace(/\s/g, "");
+            const grams = [];
+            for(let i=0; i<clean.length-1; i++) {
+                grams.push(clean.slice(i, i+2));
+            }
+            return grams;
+        },
+        getAllTokens(text) {
+            const lower = text.toLowerCase();
+            const words = this.segmentWord(lower);
+            const grams = this.segmentNgram(lower);
+            return [...new Set([...words, ...grams, lower])];
+        }
+            ,
+            // 向后兼容别名：部分版本调用 getAll
+            getAll(text) {
+                return this.getAllTokens(text);
+            }
+    };
+    // ====================== 【数学解析引擎】======================
+    const MathParser = {
+        PI: Math.PI,
+        gcd(a,b) {
+            a = Math.abs(Number(a));
+            b = Math.abs(Number(b));
+            while(b !== 0) {
+                let temp = b;
+                b = a % b;
+                a = temp;
+            }
+            return a;
+        },
+        lcm(a,b) {
+            a = Number(a);
+            b = Number(b);
+            if(a ===0 || b ===0) return 0;
+            return Math.abs(a * b) / this.gcd(a,b);
+        },
+        preProcessText(text) {
+            let t = text.toLowerCase()
+                .replace(/加/g,"+")
+                .replace(/减/g,"-")
+                .replace(/乘/g,"*")
+                .replace(/除/g,"/")
+                .replace(/取余|模/g,"%")
+                .replace(/最大公约数\((\d+),(\d+)\)/g,"gcd($1,$2)")
+                .replace(/最小公倍数\((\d+),(\d+)\)/g,"lcm($1,$2)")
+                .replace(/gcd\(/g,"MathParser.gcd(")
+                .replace(/lcm\(/g,"MathParser.lcm(")
+                .replace(/(\d+)的几次方/g,"$1^")
+                .replace(/(\d+)次方/g,"$1^")
+                .replace(/(\d+)平方/g,"$1^2")
+                .replace(/(\d+)立方/g,"$1^3")
+                .replace(/根号([\d\.]+)/g,"sqrt($1)")
+                .replace(/平方根([\d\.]+)/g,"sqrt($1)")
+                .replace(/立方根([\d\.]+)/g,"cbrt($1)")
+                .replace(/阶乘/g,"!");
+            return t;
+        },
+        extractExpr(text) {
+            const t = this.preProcessText(text);
+            const mathReg = /[0-9+\-*/%^!().sqrtcbrtsincostanloglngcdlcm]/;
+            if(!mathReg.test(t)) return null;
+            const match = t.match(/[0-9+\-*/%^!().sqrtcbrtsincostanloglngcdlcm]/g);
+            if(!match) return null;
+            let expr = match.join("");
+            expr = expr.replace(/[^0-9+\-*/%^!().sqrtcbrtsincostanloglngcdlcm]/g, "");
+            return expr || null;
+        },
+        parseGeometry(text) {
+            const t = this.preProcessText(text);
+            let geoResult = null;
+            const circleR = t.match(/半径[:：]?(\d+\.?\d*)/);
+            if(circleR) {
+                const r = parseFloat(circleR[1]);
+                const area = this.PI * r * r;
+                const perimeter = 2 * this.PI * r;
+                geoResult = {
+                    type: "圆",
+                    formula: `半径 r = ${r}\n面积 S = πr² = ${this.PI.toFixed(5)} × ${r}² ≈ ${area.toFixed(4)}\n周长 C = 2πr = 2 × ${this.PI.toFixed(5)} × ${r} ≈ ${perimeter.toFixed(4)}`,
+                    raw: area
+                };
+            }
+            const rect = t.match(/长[:：]?(\d+\.?\d*).*宽[:：]?(\d+\.?\d*)/);
+            if(rect && !geoResult) {
+                const a = parseFloat(rect[1]), b = parseFloat(rect[2]);
+                const s = a * b;
+                const c = 2*(a+b);
+                geoResult = {
+                    type:"长方形",
+                    formula:`长a=${a}，宽b=${b}\n面积 S=a×b = ${a}×${b} = ${s}\n周长 C=2(a+b)=2×(${a}+${b})=${c}`,
+                    raw:s
+                };
+            }
+            const triRight = t.match(/直角边[:：]?(\d+\.?\d*).*和(\d+\.?\d*)/);
+            if(triRight && !geoResult) {
+                const a=parseFloat(triRight[1]),b=parseFloat(triRight[2]);
+                const c = Math.sqrt(a*a + b*b);
+                geoResult = {
+                    type:"直角三角形斜边",
+                    formula:`直角边a=${a},b=${b}\n勾股定理 c=√(a²+b²)=√(${a*a}+${b*b}) = ${c.toFixed(4)}`,
+                    raw:c
+                }
+            }
+            const triArea = t.match(/底[:：]?(\d+\.?\d*).*高[:：]?(\d+\.?\d*)/);
+            if(triArea && !geoResult) {
+                const a=parseFloat(triArea[1]),h=parseFloat(triArea[2]);
+                const s = 0.5*a*h;
+                geoResult = {
+                    type:"三角形面积",
+                    formula:`底a=${a},高h=${h}\nS=1/2×底×高 = 0.5×${a}×${h}=${s}`,
+                    raw:s
+                }
+            }
+            const cube = t.match(/边长[:：]?(\d+\.?\d*).*立方体/);
+            if(cube && !geoResult) {
+                const a=parseFloat(cube[1]);
+                const v = a**3;
+                const s = 6*a*a;
+                geoResult = {
+                    type:"立方体",
+                    formula:`边长a=${a}\n体积 V=a³ = ${v}\n表面积 S=6a²=${s}`,
+                    raw:v
+                }
+            }
+            const sphere = t.match(/半径[:：]?(\d+\.?\d*).*球/);
+            if(sphere && !geoResult && !circleR) {
+                const r=parseFloat(sphere[1]);
+                const v = 4/3 * this.PI * r**3;
+                const s = 4 * this.PI * r**2;
+                geoResult = {
+                    type:"球体",
+                    formula:`半径r=${r}\n体积 V=4/3πr³ ≈ ${v.toFixed(4)}\n表面积 S=4πr² ≈ ${s.toFixed(4)}`,
+                    raw:v
+                }
+            }
+            return geoResult;
+        },
+        safeCalc(expr) {
+            try {
+                let fnStr = expr
+                    .replace(/sqrt\(/g, "Math.sqrt(")
+                    .replace(/cbrt\(/g, "Math.cbrt(")
+                    .replace(/sin\(/g, "Math.sin(")
+                    .replace(/cos\(/g, "Math.cos(")
+                    .replace(/tan\(/g, "Math.tan(")
+                    .replace(/ln\(/g, "Math.log(")
+                    .replace(/log\(/g, "Math.log10(")
+                    .replace(/\^/g, "**");
+                const factorialReg = /(\d+)!/;
+                while(factorialReg.test(fnStr)) {
+                    const match = fnStr.match(factorialReg);
+                    let n = parseInt(match[1]);
+                    let res = 1;
+                    for(let i=2;i<=n;i++) res*=i;
+                    fnStr = fnStr.replace(factorialReg, res);
+                }
+                const fn = new Function("MathParser",`return (${fnStr})`);
+                const res = fn(this);
+                if(isNaN(res) || !isFinite(res)) return null;
+                return res;
+            } catch(e) {
+                console.error("计算异常:", e, expr);
+                return null;
+            }
+        }
+    };
+    // ====================== 百度联网搜索 ======================
+    const BaiduWebSearch = {
+        async search(query) {
+            const encodedQuery = encodeURIComponent(query);
+            const baiduUrl = `https://www.baidu.com/s?wd=${encodedQuery}`;
+            const bingUrl = `https://www.bing.com/search?q=${encodedQuery}`;
+            const googleUrl = `https://www.google.com/search?q=${encodedQuery}`;
+            return {
+                query: query,
+                baiduUrl: baiduUrl,
+                bingUrl: bingUrl,
+                googleUrl: googleUrl,
+                tip: "由于浏览器跨域限制，无法直接抓取搜索结果，请点击下方按钮在新标签页查看完整搜索结果："
+            };
+        }
+    };
+    // ====================== 知识库 ======================
+    const knowledgeBase = {
+        tech: [
+            { question: "什么是人工智能", answer: "人工智能是计算机科学的一个分支，旨在创造能够执行通常需要人类智能的任务的机器。这些任务包括学习、推理、问题解决、感知和语言理解。" },
+            { question: "如何学习编程", answer: "学习编程可以从选择一门语言开始（如Python），然后通过在线教程、实践项目和参与社区来逐步提升。关键是坚持练习和不断尝试新项目。" },
+            { question: "什么是区块链", answer: "区块链是一种分布式数据库技术，通过加密方式链接数据块，形成不可篡改的记录链。它最著名的应用是加密货币如比特币。" },
+            { question: "5G技术有什么优势", answer: "5G技术提供更高的数据传输速度、更低的延迟和更大的网络容量。这将支持更多设备连接，推动物联网、自动驾驶等应用发展。" },
+            { question: "什么是云计算", answer: "云计算是通过互联网提供计算服务，包括服务器、存储、数据库、网络、软件等。用户无需购买和维护物理设备，按需使用并付费。" },
+            { question: "Python和Java有什么区别", answer: "Python是一种解释型、动态类型语言，语法简洁，适合快速开发和数据分析。Java是一种编译型、静态类型语言，跨平台性好，适合大型企业应用。" },
+            { question: "什么是机器学习", answer: "机器学习是人工智能的一个子集，它使计算机能够在没有明确编程的情况下学习和改进。它使用算法从数据中识别模式并做出预测。" },
+            { question: "如何保护网络安全", answer: "保护网络安全的措施包括使用强密码、启用双因素认证、定期更新软件、使用防火墙和防病毒软件、谨慎点击链接和下载附件。" },
+            { question: "什么是大数据", answer: "大数据是指规模巨大、复杂且传统数据处理工具难以处理的数据集。它具有Volume(大量)、Velocity(高速)、Variety(多样)和Veracity(真实性)的特点。" },
+            { question: "前端和后端开发有什么区别", answer: "前端开发关注用户界面和体验，使用HTML、CSS和JavaScript等技术。后端开发关注服务器、数据库和应用程序逻辑，使用Python、Java、PHP等语言。" },
+            { question: "什么是容器Docker", answer: "Docker是容器化工具，将应用与依赖打包为独立容器，一次打包随处运行，隔离环境，解决环境兼容问题。" },
+            { question: "什么是API接口", answer: "API是程序之间通信接口，定义数据请求与返回格式，实现不同软件模块、前后端、第三方系统数据互通。" },
+            { question: "什么是DeepSeek", answer: "DeepSeek（深度求索）是国内开源大模型厂商，推出多款开源大模型，支持推理、代码、数学等能力，权重可本地部署，也提供在线API调用，广泛用于本地AI、二次开发场景。" },
+            { question: "什么是RAG检索增强生成", answer: "RAG即检索增强生成，大模型先从外部知识库检索真实资料，再结合检索结果生成回答，减少模型幻觉，可以接入私有文档做知识库问答。" },
+            { question: "什么是微调Fine‑tune", answer: "微调是在预训练大模型基础上，使用自己的专属数据集继续训练，让模型适配特定任务、专属风格，相比完整预训练成本更低。" },
+            { question: "什么是模型幻觉", answer: "大模型幻觉指AI一本正经编造不存在的事实、文献、数据，输出看似合理但完全虚假内容，RAG、提示词优化可以缓解该现象。" },
+            { question: "什么是Ollama", answer: "Ollama是本地大模型运行工具，一键下载、部署、运行各类开源大模型，支持Windows/macOS/Linux，方便本地离线跑DeepSeek、Llama等模型。" },
+            { question: "什么是LLM大语言模型", answer: "LLM大语言模型，基于海量文本训练，理解人类自然语言，完成对话、写作、代码、推理等任务，是生成式AI的核心。" },
+            { question: "什么是Agent智能体", answer: "AI Agent智能体，大模型可以自主思考规划、调用工具、循环执行任务，不用人一步步指令，自动完成复杂多步骤任务。" },
+            { question: "什么是多模态大模型", answer: "多模态大模型可以同时处理文本、图片、音频等多种信息输入，能够看图理解、图文对话，不局限纯文字问答。" },
+            { question: "什么是私有化部署大模型", answer: "私有化部署把大模型部署在自己服务器/本地电脑，数据不出内网，保障数据隐私，多用于企业内部使用。" },
+            { question: "什么是token", answer: "token是大模型处理文本最小单元，中文一般1个token约0.7‑1个汉字，输入输出都会消耗token，token总数就是上下文窗口长度。" },
+            { question: "什么是上下文窗口", answer: "上下文窗口是大模型一次性可以记住处理的最大token数量，窗口越大，能读越长文档、越长对话历史。" },
+            { question: "什么是Transformer架构", answer: "Transformer是现代大模型基础网络架构，依靠自注意力机制，擅长捕捉文本上下文关系，几乎所有主流大模型都基于该架构。" },
+            { question: "什么是LoRA", answer: "LoRA低秩适配，轻量化微调技术，不用改动完整模型权重，只训练少量参数就可以实现模型微调，硬件门槛低，是本地微调主流方案。" },
+            { question: "什么是SFT监督微调", answer: "SFT监督微调，使用高质量问答指令数据集训练大模型，教会模型按照人类指令输出回答，是大模型对齐人类的重要步骤。" }
+        ],
+        cpp: [
+            { 
+                question: "写一个C++ Hello World程序", 
+                answer: "基础C++ Hello World入门程序，输出字符串到控制台：",
+                code: `#include <iostream>
+using namespace std;
+int main() {
+    cout << "Hello, World!" << endl;
+    return 0;
+}`
+            },
+            { 
+                question: "C++函数示例", 
+                answer: "自定义加法函数，演示函数声明、定义、调用流程：",
+                code: `#include <iostream>
+using namespace std;
+int add(int a, int b);
+int main() {
+    int num1 = 5, num2 = 3;
+    int result = add(num1, num2);
+    cout << num1 << " + " << num2 << " = " << result << endl;
+    return 0;
+}
+int add(int a, int b) {
+    return a + b;
+}`
+            },
+            { 
+                question: "C++类示例", 
+                answer: "面向对象基础，封装成员变量、构造函数、getter/setter：",
+                code: `#include <iostream>
+#include <string>
+using namespace std;
+class Person {
+private:
+    string name;
+    int age;
+public:
+    Person(string n, int a) : name(n), age(a) {}
+    void display() {
+        cout << "姓名: " << name << ", 年龄: " << age << endl;
+    }
+    void setName(string n) { name = n; }
+    string getName() { return name; }
+    void setAge(int a) { age = a; }
+    int getAge() { return age; }
+};
+int main() {
+    Person person("张三", 25);
+    person.display();
+    return 0;
+}`
+            },
+            { 
+                question: "C++数组示例", 
+                answer: "数组遍历、求和基础操作：",
+                code: `#include <iostream>
+using namespace std;
+int main() {
+    int numbers[5] = {1, 2, 3, 4, 5};
+    cout << "数组元素: ";
+    for(int i = 0; i < 5; i++) cout << numbers[i] << " ";
+    int sum = 0;
+    for(int i = 0; i < 5; i++) sum += numbers[i];
+    cout << "\n数组总和: " << sum << endl;
+    return 0;
+}`
+            },
+            { 
+                question: "C++文件操作", 
+                answer: "文件写入、读取完整示例：",
+                code: `#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+int main() {
+    ofstream outFile("example.txt");
+    if(outFile.is_open()) {
+        outFile << "Hello, File!" << endl;
+        outFile << "C++文件读写演示" << endl;
+        outFile.close();
+        cout << "写入完成\n";
+    }
+    ifstream inFile("example.txt");
+    string line;
+    if(inFile.is_open()) {
+        cout << "文件内容：\n";
+        while(getline(inFile, line)) cout << line << endl;
+        inFile.close();
+    }
+    return 0;
+}`
+            },
+            {
+                question:"C++阶乘计算代码",
+                answer:"循环实现阶乘运算：",
+                code:`#include <iostream>
+using namespace std;
+long long fact(int n){
+    long long res=1;
+    for(int i=2;i<=n;i++) res*=i;
+    return res;
+}
+int main(){
+    int x;
+    cin>>x;
+    cout<<x<<"! = "<<fact(x);
+    return 0;
+}`
+            }
+        ],
+        math: [
+            { question: "计算 15 * 24 + 38", answer: "15 × 24 + 38 = 360 + 38 = 398" },
+            { question: "计算圆的面积，半径=5", answer: "圆面积公式 A=πr²\nA = 3.14159 × 5² = 3.14159 × 25 ≈ 78.54" },
+            { question: "解方程 2x + 5 = 15", answer: "2x + 5 = 15\n2x = 15 - 5\n2x = 10\nx = 5" },
+            { question: "计算 3的4次方", answer: "3⁴ = 3 × 3 × 3 × 3 = 81" },
+            { question: "计算1+2+3+...+100", answer: "等差数列求和 S=n(a₁+aₙ)/2\nS=100×(1+100)÷2=5050" },
+            { question: "计算8的阶乘 8!", answer: "8! = 8×7×6×5×4×3×2×1 = 40320" },
+            { question: "计算15% of 200", answer: "15% × 200 = 0.15 × 200 = 30" },
+            { question: "直角三角形斜边 直角边3和4", answer: "勾股定理 c=√(a²+b²)\nc=√(9+16)=√25=5" },
+            { question: "解方程 3x - 7 = 11", answer: "3x=18 → x=6" },
+            { question: "三角形面积 底6高4", answer: "S=1/2×底×高 = 0.5×6×4=12" },
+            { question: "根号64等于多少", answer:"√64 = 8"},
+            { question: "5的立方是多少", answer:"5³=5×5×5=125"},
+            { question: "立方体边长4体积表面积", answer:"体积V=4³=64；表面积S=6×4²=96"},
+            { question: "球体半径3体积", answer:"V=4/3πr³≈113.0973"},
+            { question: "长方形长9宽5周长面积", answer:"周长=28，面积=45"},
+            { question: "sin30度值", answer:"sin(30°)=0.5"},
+            { question: "2的10次方加根号81", answer:"2^10=1024，√81=9，总和1033"},
+            { question: "等差数列1到50求和", answer:"S=50×(1+50)/2=1275"}
+        ],
+        science: [
+            {question: "地球有多大", answer: "地球赤道直径约 12756km，极地直径 12714km，表面积 5.1 亿平方公里，71% 海洋覆盖。"},
+            { question: "太阳离地球有多远", answer: "日地平均距离 1.496 亿公里，即 1 天文单位 AU。" },
+            { question: "什么是光年", answer: "光年是长度单位，光真空传播一年距离≈9.46 万亿公里。" },
+            { question: "什么是黑洞", answer: "引力极强天体，逃逸速度超光速，光无法逃逸，大质量恒星坍缩形成。" },
+            { question: "天空为什么是蓝色", answer: "大气分子瑞利散射，短波蓝光散射强度远大于红橙光，肉眼观测呈蓝色。" },
+            { question: "水为什么能维持生命？", answer: "水是生命的重要溶剂，参与许多生物化学反应，维持细胞的结构和功能，并调节体温。" },
+            { question: "什么是量子力学？", answer: "量子力学是研究微观粒子行为的物理学分支，它揭示了粒子既有波动性也有粒子性，并且在微观世界中存在不确定性。" },
+            { question: "地球的磁场是怎么形成的？", answer: "地球的磁场是由地核中的液态铁和镍流动产生的电流所引起的，这些电流产生了地球的磁场。" },
+            { question: "为什么海水是咸的", answer:"岩石矿物质经河流冲刷汇入海洋，长年积累盐分导致海水咸。"},
+            { question: "珠穆朗玛峰海拔", answer:"8848.86米"},
+            { question: "水的三态变化原理", answer:"温度改变分子间距，固态分子紧密、液态自由流动、气态分子离散。"},
+            {"question":"什么是重力","answer":"重力是天体对物体的万有引力，地表重力使物体拥有重量，方向竖直指向地心。"},
+            {"question":"为什么会有四季","answer":"地球自转轴倾斜23.5°，公转过程不同地区接收太阳直射角度改变，形成春夏秋冬四季。"},
+            {"question":"月亮会发光吗","answer":"月球本身不发光，我们看见月光是月球反射太阳光。"},
+            {"question":"什么是惯性","answer":"惯性是物体维持原有运动状态的性质；不受外力时，静止物体保持静止，运动物体保持匀速直线运动。"},
+            {"question":"火焰是什么物质","answer":"火焰是剧烈氧化反应，由高温气体、等离子体、微小固体颗粒混合组成。"},
+            {"question":"为什么冬天呼出白气","answer":"呼出高温水蒸气遇外界冷空气液化，凝结成微小液态小水珠，肉眼看到白雾。"},
+            {"question":"什么是DNA","answer":"DNA脱氧核糖核酸，携带生物遗传信息大分子，存储生物体性状遗传指令。"},
+            {"question":"植物光合作用是什么","answer":"植物利用叶绿体，吸收光能，二氧化碳+水生成有机物，释放氧气。"},
+            {"question":"为什么金属导电","answer":"金属内部存在大量自由电子，电压驱动自由电子定向移动形成电流。"},
+            {"question":"什么是化学键","answer":"原子之间相互结合形成分子的作用力，分为离子键、共价键、金属键等。"},
+            {"question":"闪电怎么产生","answer":"云层内部电荷分离，正负电荷积累，电压击穿空气发生放电，即是闪电。"},
+            {"question":"什么是蒸发","answer":"液体表面分子挣脱分子作用力，变为气态，任何温度都可以发生。"},
+            {"question":"什么是升华","answer":"物质直接由固态变为气态，不经过液态，比如干冰挥发。"},
+            {"question":"彩虹怎么形成","answer":"阳光射入空中小水滴，发生折射、反射、色散，分解七色光形成彩虹。"},
+            {"question":"什么是进化论","answer":"生物在世代繁衍中发生变异，自然选择筛选适应性更强个体，物种逐步演化。"},
+            {"question":"什么是牛顿第一定律","answer":"牛顿第一定律：物体在不受外力作用时，保持静止或匀速直线运动状态，即惯性定律。"},
+            {"question":"什么是牛顿第二定律","answer":"牛顿第二定律：物体的加速度与所受合外力成正比，与质量成反比，公式F=ma。"},
+            {"question":"什么是牛顿第三定律","answer":"牛顿第三定律：作用力与反作用力大小相等、方向相反，作用在不同物体上。"}
+        ],
+        education: [
+    { question: "什么是建构主义学习理论", answer: "建构主义认为学习不是被动接收知识，而是学习者基于已有经验主动构建新知识，强调情境、协作与思考。" },
+    { question: "什么是遗忘曲线", answer: "遗忘曲线由艾宾浩斯提出，描述人记忆随时间衰减规律，新知识短时间遗忘最快，通过间隔复习可以巩固记忆。" },
+    { question: "什么是批判性思维", answer: "批判性思维指不盲目接受观点，能够分析证据、识别逻辑漏洞，理性评估信息再得出自己的判断。" },
+    { question: "什么是终身学习", answer: "终身学习指人的一生持续主动获取知识技能，不受学校阶段限制，适应社会与个人成长的需要。" },
+    { question: "间隔重复学习法是什么", answer: "间隔重复是按遗忘节奏安排复习，在快要遗忘时再次回顾内容，相比集中死记硬背记忆效果更好。" },
+    { question: "什么是多元智能理论", answer: "多元智能理论提出人拥有语言、逻辑、空间、运动、人际等多种不同智能，不能只用单一分数评判能力。" },
+    { question: "什么是深度学习和浅层学习", answer: "浅层学习侧重机械记忆背诵；深度学习重在理解原理、关联旧知识，能够迁移运用知识解决新问题。" },
+    { question: "费曼学习法怎么做", answer: "费曼学习法核心：学习内容后尝试用通俗语言讲给别人听，讲不通的地方回头重新学习，查漏补缺。" },
+    { question: "什么是学习迁移", answer: "学习迁移是旧学到的知识技能，会影响后续新内容的学习，分为正向促进迁移和负向干扰迁移。" },
+    { question: "什么是成长型思维", answer: "成长型思维相信能力可以通过努力训练提升，不把失败归因为天赋不足，愿意接受挑战、正视错误。" },
+    {"question":"什么是认知负荷","answer":"认知负荷是人脑处理信息时占用脑力资源总量；过高认知负荷会降低学习效率。"},
+    {"question":"什么是元认知","answer":"元认知即对自己思维的思考；监控自己理解程度、判断哪里没学会，调整学习策略。"},
+    {"question":"什么是最近发展区","answer":"维果茨基理论：学生独立做不到，但在引导帮助下可以完成的任务区间，是最佳学习区。"},
+    {"question":"什么是精加工策略","answer":"精加工不是死记硬背，把新知识和旧知识联想、举例、类比，加深理解记忆。"},
+    {"question":"什么是迁移学习","answer":"把一个领域学到能力，复用解决另一领域任务。"},
+    {"question":"什么是内驱力","answer":"内在动机，出于兴趣、好奇心学习，而非外部奖励惩罚驱动。"},
+    {"question":"什么是外在动机","answer":"由分数、奖励、他人评价驱动学习，缺少内在兴趣。"},
+    {"question":"什么是掌握学习","answer":"学习必须完全掌握当前单元，再进入下一单元，不允许知识漏洞积累。"},
+    {"question":"什么是情境教学","answer":"把知识放到真实生活场景中学习，帮助理解知识现实用途。"},
+    {"question":"什么是合作学习","answer":"小组分工协作讨论，互相讲解，共同完成学习任务。"},
+    {"question":"什么是自我效能感","answer":"个体对自己完成任务能力的信心，信心越高，学习动力和坚持度越强。"},
+    {"question":"什么是学习风格","answer":"每个人偏好不同的学习方式，如视觉型、听觉型、动手操作型等。"},
+    {"question":"什么是认知心理学","answer":"研究人类思维、记忆、注意、问题解决等心理过程的学科。"},
+    {"question":"什么是建构主义教学","answer":"教师引导学生主动探索知识，强调学生自主建构理解，而非灌输式教学。"},
+    {"question":"什么是布鲁姆认知目标分类","answer":"布鲁姆将认知目标分为记忆、理解、应用、分析、评价、创造六个层次。"}
+    ],
+        business: [
+            { question: "什么是机会成本", answer: "机会成本指选择某一个方案时，不得不放弃的其他选择里面价值最高的那一项，是做决策时的隐性成本。" },
+            { question: "什么是复利", answer: "复利俗称利滚利，本金产生的利息继续计入本金再产生新收益，时间越长，收益放大效果越明显。" },
+            { question: "什么是SWOT分析", answer: "SWOT是商业分析工具，分别代表优势、劣势、机会、威胁，用来评估企业或项目的内外处境。" },
+            { question: "什么是边际效应", answer: "边际效应指每新增一单位商品或投入，带来新增的效用或收益，通常会逐步递减，也就是边际效用递减。" },
+            { question: "什么是通货膨胀", answer: "通货膨胀指市场流通货币变多，整体物价持续上涨，货币购买力下降，同样的钱能买到的东西变少。" },
+            { question: "什么是商业模式", answer: "商业模式描述企业如何创造价值、传递价值、获取利润，包含客户群体、收入来源、成本结构等核心要素。" },
+            { question: "什么是沉没成本", answer: "沉没成本是已经付出、无论如何都无法收回的成本，理性决策时不应该被已经发生的沉没成本影响判断。" },
+            { question: "什么是市场供需关系", answer: "供给是市场提供商品数量，需求是消费者想要购买数量；供给大于需求价格下跌，需求大于供给价格上涨。" },
+            { question: "什么是品牌溢价", answer: "品牌溢价是同样功能的产品，因为品牌口碑、形象，消费者愿意付出高出产品实际生产成本的价格。" },
+            { question: "什么是现金流", answer: "现金流是企业或个人现金流入与流出情况，利润高不代表现金充足，很多企业倒闭问题出在现金流断裂。" },
+            {"question":"什么是用户画像","answer":"用户画像是对目标客户年龄、需求、习惯、痛点做抽象描述，辅助产品和营销决策。"},
+            {"question":"什么是客单价","answer":"客单价指每一位顾客平均一次消费金额，总销售额 ÷ 订单数量。"},
+            {"question":"什么是复购率","answer":"复购率统计一段时间内，再次回来购买的用户占总用户比例，反映用户忠诚度。"},
+            {"question":"什么是获客成本CAC","answer":"获取一个新客户需要投入全部营销推广成本。"},
+            {"question":"什么是用户生命周期价值LTV","answer":"用户从第一次到最后一次消费，总共给企业带来全部收益。"},
+            {"question":"什么是差异化竞争","answer":"打造产品独特卖点，和对手形成区分，避免同质化价格战。"},
+            {"question":"什么是盈亏平衡点","answer":"营收刚好等于全部成本，不赚钱也不亏损的销售规模。"},
+            {"question":"什么是蓝海市场","answer":"竞争少、需求尚未充分挖掘的新兴市场。"},
+            {"question":"什么是红海市场","answer":"市场成熟，大量参与者，竞争激烈，经常打价格战。"},
+            {"question":"什么是边际成本","answer":"多产出一单位产品，额外增加成本。"},
+            {"question":"什么是杠杆效应","answer":"用小额资金撬动大额投资，放大收益或亏损。"},
+            {"question":"什么是供应链管理","answer":"协调原材料采购、生产、物流、销售等环节，降低成本，提高效率。"},
+            {"question":"什么是企业战略","answer":"企业为实现长期目标制定的整体规划，包括市场定位、资源配置和竞争策略。"},
+            {"question":"什么是财务报表","answer":"财务报表是企业财务状况和经营成果的记录，包括资产负债表、利润表和现金流量表。"},
+            {"question":"什么是市场细分","answer":"将整体市场划分为具有相似需求和特征的子市场，以便更精准地定位产品和营销策略。"},
+            {"question":"什么是品牌忠诚度","answer":"消费者对某一品牌的持续偏好和重复购买行为，反映品牌在市场中的影响力。"},
+            {"question":"什么是定价策略","answer":"企业根据成本、竞争、市场需求等因素制定产品或服务的价格，以实现利润最大化。"},
+            {"question":"什么是风险管理","answer":"识别、评估和应对潜在风险的过程，以减少不确定性对企业目标的影响。"},
+            {"question":"什么是企业文化","answer":"企业文化是企业在长期发展中形成的价值观、行为规范和工作氛围，影响员工行为和企业形象。"},
+            {"question":"什么是市场营销组合4P","answer":"4P指产品（Product）、价格（Price）、渠道（Place）、促销（Promotion），是制定营销策略的核心要素。"},
+            {"question":"什么是竞争优势","answer":"企业在市场中相对于竞争对手具有的独特优势，使其能够获得更高的市场份额和利润。"},
+            {"question":"什么是财务杠杆","answer":"通过借款或其他负债融资，利用固定成本放大股东收益，但也增加了财务风险。"},
+            {"question":"什么是供应链优化","answer":"通过改进供应链各环节的效率和协作，降低成本、提高响应速度和客户满意度。"},
+            {"question":"什么是企业社会责任CSR","answer":"企业在追求经济利益的同时，主动承担对环境、社会和利益相关者的责任。"},
+            {"question":"什么是市场渗透策略","answer":"通过增加现有产品在现有市场的销售量，提高市场份额的策略。"},
+            {"question":"什么是产品生命周期","answer":"产品从引入、成长、成熟到衰退的整个过程，每个阶段需要不同的营销策略。"},
+            {"question":"什么是战略联盟","answer":"两个或多个企业为了共同利益而建立的合作关系，共享资源、技术或市场渠道。"},
+            {"question":"什么是企业并购","answer":"一个企业通过购买另一个企业的股份或资产，实现控制权转移，以扩大市场份额或获取资源。"},
+            {"question":"什么是RAG检索增强生成","answer":"RAG即检索增强生成，大模型先从外部知识库检索真实资料，再结合检索结果生成回答，减少模型幻觉，可以接入私有文档做知识库问答。"},
+            {"question":"什么是微调Fine‑tune","answer":"微调是在预训练大模型基础上，使用自己的专属数据集继续训练，让模型适配特定任务、专属风格，相比完整预训练成本更低。"},
+            {"question":"什么是模型幻觉","answer":"大模型幻觉指AI一本正经编造不存在的事实、文献、数据，输出看似合理但完全虚假内容，RAG、提示词优化可以缓解该现象。"},
+            {"question":"什么是Ollama","answer":"Ollama是本地大模型运行工具，一键下载、部署、运行各类开源大模型，支持Windows/macOS/Linux，方便本地离线跑DeepSeek、Llama等模型。"},
+            {"question":"什么是LLM大语言模型","answer":"LLM大语言模型，基于海量文本训练，理解人类自然语言，完成对话、写作、代码、推理等任务，是生成式AI的核心。"},
+            {"question":"什么是Agent智能体","answer":"AI Agent智能体，大模型可以自主思考规划、调用工具、循环执行任务，不用人一步步指令，自动完成复杂多步骤任务。"},
+            {"question":"什么是多模态大模型","answer":"多模态大模型可以同时处理文本、图片、音频等多种信息输入，能够看图理解、图文对话，不局限纯文字问答。"},
+            {"question":"什么是私有化部署大模型","answer":"私有化部署把大模型部署在自己服务器/本地电脑，数据不出内网，保障数据隐私，多用于企业内部使用。"},
+            {"question":"什么是token","answer":"token是大模型处理文本最小单元，中文一般1个token约0.7‑1个汉字，输入输出都会消耗token，token总数就是上下文窗口长度。"},
+            {"question":"什么是上下文窗口","answer":"上下文窗口是大模型一次性可以记住处理的最大token数量，窗口越大，能读越长文档、越长对话历史。"},
+            {"question":"什么是Transformer架构","answer":"Transformer是现代大模型基础网络架构，依靠自注意力机制，擅长捕捉文本上下文关系，几乎所有主流大模型都基于该架构。"},
+            {"question":"什么是LoRA","answer":"LoRA低秩适配，轻量化微调技术，不用改动完整模型权重，只训练少量参数就可以实现模型微调，硬件门槛低，是本地微调主流方案。"},
+            {"question":"什么是SFT监督微调","answer":"SFT监督微调，使用高质量问答指令数据集训练大模型，教会模型按照人类指令输出回答，是大模型对齐人类的重要步骤。"}
+        ],
+        entertainment: [
+            { question: "什么是五线谱", answer: "五线谱是音乐记谱方式，五条横线四个间代表不同音高，配合音符符号记录音的高低、长短、节奏。" },
+            { question: "什么是节拍和节奏", answer: "节拍是音乐固定强弱循环规律；节奏是音符长短组合变化，节奏变化让音乐拥有丰富律动。" },
+            { question: "什么是调式", answer: "调式是一组音按照特定音程关系组织起来，分为大调、小调等，决定音乐整体明亮或者忧伤的情绪色彩。" },
+            { question: "什么是透视绘画", answer: "透视是绘画技法，模拟人眼视觉近大远小，让平面画面产生空间纵深感，分为一点透视、两点透视等。" },
+            { question: "什么是三原色", answer: "美术绘画颜料三原色为红、黄、蓝；光的三原色是红、绿、蓝，不同混合可以得到丰富色彩。" },
+            { question: "什么是和声", answer: "和声指多个不同音符同时发声，和旋律相互配合，丰富音乐层次，烘托音乐情绪氛围。" },
+            { question: "什么是印象派绘画", answer: "印象派重视捕捉光影瞬间变化，户外写生，弱化清晰轮廓，擅长表现光线、色彩，代表画家莫奈。" },
+            { question: "什么是奏鸣曲", answer: "奏鸣曲是经典音乐体裁，一般分为多个乐章，由独奏乐器或者少数乐器进行演奏。" },
+            { question: "什么是构图", answer: "构图是绘画、摄影中安排画面元素位置，通过布局引导视线，突出主体，提升作品表现力。" },
+            { question: "什么是复调音乐", answer: "复调音乐有两条及以上独立旋律同时进行，多条旋律各自完整又互相交织，区别于单旋律加伴奏的主调音乐。" },
+            {"question":"什么是大调音乐","answer":"大调音程结构带来明亮开朗听觉感受，常用作欢快乐曲。"},
+            {"question":"什么是小调音乐","answer":"小调音程结构色彩偏向忧郁柔和，多用于抒情悲伤作品。"},
+            {"question":"什么是速度记号","answer":"乐谱标记音乐快慢，比如快板、慢板，控制整体演奏速率。"},
+            {"question":"什么是留白（绘画）","answer":"画面有意留出空白，不填满，给想象空间，平衡画面。"},
+            {"question":"什么是补色","answer":"色轮位置相对颜色，放在一起对比强烈，增强画面冲击力。"},
+            {"question":"什么是蒙太奇","answer":"影视剪辑手法，把不同镜头拼接，产生新含义与叙事效果。"},
+            {"question":"什么是抽象画","answer":"不写实复刻现实物体，依靠形状、色彩、线条表达情绪思想。"},
+            {"question":"什么是民谣","answer":"源于民间口头流传音乐，旋律简单，歌词讲述生活故事。"},
+            {"question":"什么是副歌","answer":"歌曲重复出现核心高潮段落，记忆点最强部分。"},
+            {"question":"什么是旋律","answer":"一系列高低长短有序音符，音乐最主要线条。"},
+            {"question":"四大发明分别是什么","answer":"造纸术、印刷术、火药、指南针，古代中国重要技术创造。"},
+            {"question":"什么是丝绸之路","answer":"古代东西方商贸文化通道，陆上从中原经过中亚连通西亚欧洲，还有海上丝绸之路。"},
+            {"question":"商鞅变法发生在哪个国家","answer":"战国秦国，变法推动秦国国力变强，为统一六国打下基础。"},
+            {"question":"活字印刷是谁发明","answer":"北宋毕昇发明活字印刷术。"},
+            {"question":"安史之乱发生在哪朝代","answer":"唐朝，是唐朝由盛转衰关键历史事件。"},
+            {"question":"什么是季风","answer":"随季节风向反转的大气环流；夏季海洋吹向大陆带来降水，冬季大陆吹向海洋干燥寒冷。"},
+            {"question":"什么是等高线","answer":"地图上相同海拔点连成的闭合曲线，可以看山地、陡坡缓坡地形。"},
+            {"question":"什么是洋流","answer":"海洋大规模定向流动海水，调节沿岸地区气候温度。"},
+            {"question":"盆地地形特点","answer":"四周地势高，中间地势低洼。"},
+            {"question":"什么是喀斯特地貌","answer":"流水溶蚀石灰岩，形成溶洞、石林等特殊地貌。"},
+            {"question":"什么是算法","answer":"解决问题一套明确、有限执行步骤。"},
+            {"question":"什么是变量","answer":"程序中存储数据，可以修改的命名存储空间。"},
+            {"question":"什么是循环","answer":"重复执行一段代码的程序结构。"},
+            {"question":"什么是条件判断","answer":"根据条件真假选择执行不同代码分支。"},
+            {"question":"什么是时间复杂度","answer":"衡量算法运行效率，输入变大时运算增长量级。"},
+            {"question":"什么是从众效应","answer":"个体容易跟随群体观点行为，和大众保持一致。"},
+            {"question":"什么是首因效应","answer":"第一印象会很大程度影响后续对人的判断。"},
+            {"question":"什么是近因效应","answer":"最近发生事情，对记忆判断影响更大。"},
+            {"question":"什么是锚定效应","answer":"做判断时过度依赖最先接收到第一条信息。"},
+            {"question":"什么是确认偏误","answer":"主动寻找符合自己观点证据，忽略相反证据。"},
+            {"question":"什么是光环效应","answer":"对某人某事的整体印象影响对其其他特质评价。"},
+            {"question":"什么是自利偏差","answer":"成功归因于自己，失败归因于外部环境。"},
+            {"question":"什么是沉没成本谬误","answer":"已经投入成本不想浪费，继续投入不理性决策。"},
+            {"question":"什么是群体极化","answer":"群体讨论后，观点趋向更极端立场。"},
+            {"question":"什么是社会惰化","answer":"个体在群体中努力减少，依赖他人承担责任。"},
+            {"question":"什么是从众压力","answer":"个体感受到群体期望，改变行为以避免被排斥。"},
+            {"question":"什么是社会认同","answer":"个体通过加入群体获得归属感和自我价值认同。"},
+            {"question":"什么是社会规范","answer":"群体约定俗成的行为准则，影响成员行为选择。"},
+            {"question":"什么是社会角色","answer":"个体在群体中承担的特定职责和行为模式。"},
+            {"question":"什么是社会交换理论","answer":"人际关系中，个体权衡成本与收益，追求最大利益。"},
+            {"question":"什么是社会学习理论","answer":"个体通过观察他人行为及其后果，学习新的行为模式。"}
+        ],
+        default: [
+                    { question: "", answer: "抱歉，小香蕉被烤熟了，在降温呢，一会儿再试吧" },
+                    { question: "", answer: "这是一个有趣的问题！我目前的知识可能无法完全解答，您可以细化提问。"},
+                    { question: "", answer: "你的问题因违规被拒绝回答。"}
+        ]
+    };
+    // 笑话库扩容
+    const jokes = [
+        "为什么程序员分不清万圣节和圣诞节？Oct 31 = Dec 25",
+        "程序员喜欢黑暗模式，因为光会吸引bugs",
+        "Java开发者戴眼镜，因为他们不会C#",
+        "代码注释就像生活备忘录，少了看不懂，多了累赘",
+        "前端：页面完美，后端：日志报错，运维：服务器炸了",
+        "我有个关于栈的笑话，但是太深奥了，你可能get不到。",
+        "为什么开发者不喜欢大自然？因为它有太多的bugs。",
+        "程序员的爱情就像代码，写到一半就出bug。",
+        "程序员最怕生产环境四个字。",
+        "为什么程序员总是分不清万圣节和圣诞节？因为 Oct 31 等于 Dec 25。",
+                "我有个关于栈的笑话，但是太深奥了，你可能get不到。",
+                "为什么Java开发人员要戴眼镜？因为他们不会C#。",
+                "硬件工程师和软件工程师有什么区别？硬件工程师造武器，软件工程师提供弹药。",
+                "为什么开发者不喜欢大自然？因为它有太多的bugs。",
+                "我女朋友说：你要再这样天天写代码，我们就完了！于是我立刻收拾行李，她问：你要去哪？我说：我去找个能编译我们爱情的地方。",
+                "为什么程序员喜欢黑暗模式？因为光吸引bugs。",
+                "为什么程序员讨厌自然？因为有太多的未经测试的API。",
+                "为什么程序员总是喝咖啡？因为没有咖啡，他们无法处理Java。",
+                "程序员的爱情就像代码，写到一半就出bug。",
+                "程序员交朋友，先要加班，再要调试。",
+                "你知道程序员最怕的是什么吗？不是错误，而是他们怕没有找到bug。",
+                "为什么程序员不喜欢和女朋友去逛街？因为他们总是找不到正确的路径。",
+                "程序员最害怕的两个字是：`生产环境`。",
+                "如果程序员的生活有注释，那他的生活一定会清晰很多。",
+                "为什么程序员总是忙得没有时间看电影？因为他们总是在debug。",
+                "程序员之间的爱情很简单，`if (true) { love } else { break; }`。",
+                "程序员的感情问题有时候就像是编译错误，查了半天找不到原因。",
+                "前端工程师的日常：HTML、CSS、JS：`我可以控制一切，但控制不了自己`。",
+                "后台工程师的日常：`服务器报错了，我去查日志...哦，日志没问题。`",
+                "程序员的故事就是一个不断尝试修复bug的过程，但始终没能修好自己的情感问题。",
+                "当程序员谈恋爱时，他们会说：'你知道我爱你吗？这就像是一个闭环。'"
+    ];
+// ====================== 消息渲染引擎 ======================
+const MsgRenderer = {
+    getNowTime() {
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2, '0');
+        const m = String(now.getMinutes()).padStart(2, '0');
+        return `${h}:${m}`;
+    },
+    scrollToBottom() {
+        const container = document.getElementById("chatContainer");
+        if (container) {
+            setTimeout(() => {
+                container.scrollTop = container.scrollHeight;
+            }, 50);
+        }
+    },
+    createMessageElement(senderType) {
+        const msgDiv = document.createElement("div");
+        msgDiv.className = `message ${senderType === 'user' ? 'user-message' : 'bot-message'}`;
+        const header = document.createElement("div");
+        header.className = "message-header";
+        const avatar = document.createElement("img");
+        avatar.className = `message-avatar ${senderType === 'user' ? 'user-avatar' : 'bot-avatar'}`;
+        avatar.src = senderType === 'user' 
+            ? 'https://picui.ogmua.cn/s1/2026/08/08/6a772ba596015.webp' 
+            : 'https://picui.ogmua.cn/s1/2026/08/08/6a772ba596015.webp';
+        avatar.onerror = function() {
+            this.style.display = 'none';
+            const fallback = document.createElement("div");
+            fallback.className = `message-avatar ${senderType === 'user' ? 'user-avatar' : 'bot-avatar'}`;
+            fallback.textContent = senderType === 'user' ? '我' : '午后';
+            header.insertBefore(fallback, header.firstChild);
+        };
+        const senderName = document.createElement("div");
+        senderName.className = "message-sender";
+        senderName.textContent = senderType === 'user' ? "我" : "超级日历午后";
+        header.appendChild(avatar);
+        header.appendChild(senderName);
+        const timeDiv = document.createElement("div");
+timeDiv.className = "message-time";
+timeDiv.textContent = this.getNowTime();
+
+msgDiv.appendChild(header);
+
+return { msgDiv, header, timeDiv };
+},
+
+addText(text, senderType = 'bot') {
+const { msgDiv, timeDiv } = this.createMessageElement(senderType);
+
+const textDiv = document.createElement("div");
+textDiv.className = "message-text";
+
+const MAX_CHARS = 500;
+const MAX_LINES = 20;
+const lineCount = (text.match(/\n/g) || []).length + 1;
+const isLong = text.length > MAX_CHARS || lineCount > MAX_LINES;
+
+if (isLong) {
+const previewText = text.length > MAX_CHARS
+? text.substring(0, MAX_CHARS) + '...'
+: text.split('\n').slice(0, MAX_LINES).join('\n') + '\n...';
+
+const fullText = text;
+
+const contentSpan = document.createElement("span");
+contentSpan.className = "msg-content";
+contentSpan.textContent = previewText;
+contentSpan.dataset.fullText = fullText;
+contentSpan.dataset.expanded = "false";
+
+const toggleBtn = document.createElement ("button");
+toggleBtn.className = "expand-btn";
+toggleBtn.textContent = "展开全文";
+toggleBtn.onmouseover = function () {
+this.style.background = '#f0f2f5';
+};
+toggleBtn.onmouseout = function () {
+this.style.background = 'transparent';
+};
+toggleBtn.onclick = function () {
+const expanded = contentSpan.dataset.expanded === "true";
+if (expanded) {
+contentSpan.textContent = previewText;
+contentSpan.dataset.expanded = "false";
+toggleBtn.textContent = "展开全文";
+} else {
+contentSpan.textContent = fullText;
+contentSpan.dataset.expanded = "true";
+toggleBtn.textContent = "收起";
+}
+};
+
+textDiv.appendChild(contentSpan);
+textDiv.appendChild(document.createElement("br"));
+textDiv.appendChild(toggleBtn);
+} else {
+textDiv.textContent = text;
+}
+
+msgDiv.appendChild(textDiv);
+msgDiv.appendChild(timeDiv);
+
+const container = document.getElementById("chatContainer");
+const typingIndicator = document.getElementById("typingIndicator");
+container.insertBefore(msgDiv, typingIndicator);
+
+this.scrollToBottom();
+return msgDiv;
+},
+
+addCalcResult(resultText) {
+const { msgDiv, timeDiv } = this.createMessageElement('bot');
+
+const textDiv = document.createElement ("div");
+textDiv.className = "message-text";
+textDiv.textContent = "计算结果：";
+
+const calcDiv = document.createElement("div");
+calcDiv.className = "calculation-result";
+calcDiv.style.whiteSpace = "pre-wrap";
+calcDiv.style.fontFamily = "'Consolas', 'Monaco', monospace";
+calcDiv.textContent = resultText;
+
+msgDiv.appendChild(textDiv);
+msgDiv.appendChild(calcDiv);
+msgDiv.appendChild(timeDiv);
+
+const container = document.getElementById("chatContainer");
+const typingIndicator = document.getElementById("typingIndicator");
+container.insertBefore(msgDiv, typingIndicator);
+
+this.scrollToBottom();
+},
+
+addWithCode(answerText, codeText) {
+const { msgDiv, timeDiv } = this.createMessageElement('bot');
+
+const textDiv = document.createElement("div");
+textDiv.className = "message-text";
+textDiv.textContent = answerText;
+
+const codeDiv = document.createElement("div");
+codeDiv.className = "code-block";
+const pre = document.createElement("pre");
+const code = document.createElement("code");
+code.className = "language-cpp";
+code.textContent = codeText;
+pre.appendChild(code);
+codeDiv.appendChild(pre);
+
+msgDiv.appendChild(textDiv);
+msgDiv.appendChild(codeDiv);
+msgDiv.appendChild(timeDiv);
+
+const container = document.getElementById("chatContainer");
+const typingIndicator = document.getElementById("typingIndicator");
+container.insertBefore(msgDiv, typingIndicator);
+
+if (typeof hljs !== 'undefined') {
+hljs.highlightElement(code);
+}
+
+this.scrollToBottom();
+},
+
+addWebSearchTip(webData) {
+const { msgDiv, timeDiv } = this.createMessageElement('bot');
+
+const textDiv = document.createElement("div");
+textDiv.className = "message-text";
+
+const tipP = document.createElement ("p");
+tipP.textContent = webData.tip || "由于浏览器跨域限制，无法直接抓取搜索结果：";
+textDiv.appendChild (tipP);
+
+const queryP = document.createElement("p");
+queryP.style.cssText = "margin: 8px 0; font-weight: 600; color: #555;";
+queryP.textContent = `搜索关键词：${webData.query}`;
+textDiv.appendChild(queryP);
+
+const btnContainer = document.createElement("div");
+btnContainer.style.cssText = "display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;";
+
+const unifiedBg = 'linear-gradient(135deg, #7fb6ff, #a7d3ff)';
+const baiduBtn = document.createElement("a");
+baiduBtn.href = webData.baiduUrl;
+baiduBtn.target = "_blank";
+baiduBtn.rel = "noopener noreferrer";
+baiduBtn.style.cssText = `            display: inline-flex;             align-items: center;             gap: 6px;             padding: 8px 18px;             background: ${unifiedBg};             color: white;             text-decoration: none;             border-radius: 20px;             font-size: 14px;             transition: all 0.2s;        `;
+baiduBtn.innerHTML = '<i class="fas fa-search"></i> 百度搜索 ';
+baiduBtn.onmouseover = function () { this.style.transform = 'translateY (-2px)'; this.style.boxShadow = '0 4px 12px rgba (78,110,242,0.4)'; };
+baiduBtn.onmouseout = function () { this.style.transform = 'translateY (0)'; this.style.boxShadow = 'none'; };
+btnContainer.appendChild (baiduBtn);
+
+const bingBtn = document.createElement("a");
+bingBtn.href = webData.bingUrl;
+bingBtn.target = "_blank";
+bingBtn.rel = "noopener noreferrer";
+bingBtn.style.cssText = `            display: inline-flex;             align-items: center;             gap: 6px;             padding: 8px 18px;             background: ${unifiedBg};             color: white;             text-decoration: none;             border-radius: 20px;             font-size: 14px;             transition: all 0.2s;        `;
+bingBtn.innerHTML = '<i class="fas fa-globe"></i> 必应搜索 ';
+bingBtn.onmouseover = function () { this.style.transform = 'translateY (-2px)'; this.style.boxShadow = '0 4px 12px rgba (0,178,148,0.4)'; };
+bingBtn.onmouseout = function () { this.style.transform = 'translateY (0)'; this.style.boxShadow = 'none'; };
+btnContainer.appendChild (bingBtn);
+
+const googleBtn = document.createElement("a");
+googleBtn.href = webData.googleUrl;
+googleBtn.target = "_blank";
+googleBtn.rel = "noopener noreferrer";
+googleBtn.style.cssText = `            display: inline-flex;             align-items: center;             gap: 6px;             padding: 8px 18px;             background: ${unifiedBg};             color: white;             text-decoration: none;             border-radius: 20px;             font-size: 14px;             transition: all 0.2s;        `;
+googleBtn.innerHTML = '<i class="fab fa-google"></i> Google 搜索 ';
+googleBtn.onmouseover = function () { this.style.transform = 'translateY (-2px)'; this.style.boxShadow = '0 4px 12px rgba (234,67,53,0.4)'; };
+googleBtn.onmouseout = function () { this.style.transform = 'translateY (0)'; this.style.boxShadow = 'none'; };
+btnContainer.appendChild (googleBtn);
+
+textDiv.appendChild(btnContainer);
+
+const hintP = document.createElement ("p");
+hintP.style.cssText = "margin-top: 12px; font-size: 12px; color: #999;";
+hintP.textContent = "点击按钮将在新标签页中打开搜索结果";
+textDiv.appendChild (hintP);
+
+msgDiv.appendChild(textDiv);
+msgDiv.appendChild(timeDiv);
+
+const container = document.getElementById("chatContainer");
+const typingIndicator = document.getElementById("typingIndicator");
+container.insertBefore(msgDiv, typingIndicator);
+
+this.scrollToBottom();
+},
+
+addBlockTip(tipText) {
+const { msgDiv, timeDiv } = this.createMessageElement('bot');
+
+const tipDiv = document.createElement("div");
+tipDiv.className = "block-tip";
+tipDiv.textContent = "⚠️ " + tipText;
+
+msgDiv.appendChild(tipDiv);
+msgDiv.appendChild(timeDiv);
+
+const container = document.getElementById("chatContainer");
+const typingIndicator = document.getElementById("typingIndicator");
+container.insertBefore(msgDiv, typingIndicator);
+
+this.scrollToBottom();
+},
+
+showTyping() {
+const indicator = document.getElementById("typingIndicator");
+if (indicator) {
+indicator.style.display = "block";
+this.scrollToBottom();
+}
+},
+
+hideTyping() {
+const indicator = document.getElementById("typingIndicator");
+if (indicator) {
+indicator.style.display = "none";
+}
+}
+
+};
+// ====================== 重构优化加权检索引擎 ======================
+const SearchEngine = {
+WEIGHT: {
+FULL_MATCH: 1000,
+PARTIAL_FULL: 300,
+WORD_FULL: 100,
+WORD_PART: 30,
+CODE_MATCH: 15,
+NGRAM_MATCH: 8,
+CATEGORY_BOOST: 20
+},
+calcSingleScore (queryInfo, item) {
+let score = 0;
+const qFull = queryInfo.full;
+const qWords = queryInfo.words;
+const itemQ = this.cleanText (item?.question || "");
+const itemAns = this.cleanText (item?.answer || "");
+const itemCode = item?.code ? this.cleanText (item.code) : "";
+if (itemQ === qFull && qFull.length>0) score += this.WEIGHT.FULL_MATCH;
+if (qFull.length>1 && itemQ.includes (qFull)) score += this.WEIGHT.PARTIAL_FULL;
+const tokens = SegUtil.getAll (qFull);
+tokens.forEach (token => {
+if (!token) return;
+if (itemQ.includes (token)) score += this.WEIGHT.WORD_FULL;
+if (itemAns.includes (token)) score += this.WEIGHT.WORD_PART;
+if (itemCode.includes (token)) score += this.WEIGHT.CODE_MATCH;
+if (token.length===2) score += this.WEIGHT.NGRAM_MATCH;
+});
+if (item.category && qWords.some (w=>item.category.includes (w))) score += this.WEIGHT.CATEGORY_BOOST;
+return score;
+},
+cleanText (str) {
+if (!str || typeof str !== "string") return "";
+let s = str.toLowerCase ();
+s = s.replace (/^(什么是 | 请问 | 介绍一下 | 什么叫 | 帮我 | 帮我说说)\s*/g, '');
+s = s.replace (/(是什么 | 是什么啊 | 是什么呢 | 吗 | 呢 | 啊 | 呀)\s*$/g, '');
+return s.replace (/[，。！？、,.!?#()（）]/g, "").replace (/\s+/g," ").trim ();
+},
+getKeywords (text) {
+const clean = this.cleanText (text);
+const words = clean.split (" ").filter (w => w.length >= 1);
+return { words, full: clean };
+},
+searchAllKB (query, knowledgeBase) {
+const cacheKey = this.cleanText (query);
+GLOBAL_STATE.searchCache.delete (cacheKey);
+
+const queryInfo = this.getKeywords(query);
+const allMatchItems = [];
+Object.keys(knowledgeBase).forEach(catKey => {
+if (catKey === "default") return;
+const list = knowledgeBase[catKey];
+list.forEach(item => {
+const score = this.calcSingleScore(queryInfo, item);
+if (score > 0) allMatchItems.push({...item, score});
+});
+});
+const sorted = allMatchItems.sort((a,b)=>b.score - a.score).slice(0,10);
+GLOBAL_STATE.searchCache.set(cacheKey, sorted);
+setTimeout(()=>GLOBAL_STATE.searchCache.delete(cacheKey), 120000);
+return sorted;
+}
+
+};
+// ====================== 回复生成函数 ======================
+async function generateReply (userInput) {
+const rawInput = userInput.trim ();
+const lower = rawInput.toLowerCase ();
+
+if (/^ 你好\(|^嗨\)|^hello\(|^hi\)|^ 嗨喽\(|^哈喽\)/.test (lower))
+return {type:"text", data:"您好，欢迎使用超级日历午后手机版，您可以直接提问计算或知识类问题。"};
+if (lower.includes ("天气"))
+return {type:"text", data:"无法获取实时天气数据，建议查看天气 APP 或相关网站。"};
+if (/ 焦梓睿 | 作者 | 谁做的 | 谁写的 /.test (lower))
+return {type:"text", data:"作者：焦梓睿（宁波市第十五中学）"};
+if (/ 谢谢 | 感谢 | 多谢 | thanks/.test (lower))
+return {type:"text", data:"不客气！随时为您服务。"};
+if (/ 再见 | 拜拜 | bye | 拜拜啦 /.test (lower))
+return {type:"text", data:"再见！有问题随时来找我。"};
+if (/ 笑话 | 搞笑 | 讲个笑话 | 来个笑话 /.test (lower))
+return {type:"text", data:jokes [Math.floor (jokes.length * Math.random ())]};
+if (/ 你是谁 | 你叫什么 | 你是什么 /.test (lower))
+return {type:"text", data:"我是超级日历午后手机版，由焦梓睿制作。可用于数学计算、编程示例、本地知识查询与联网检索。"};
+if (/ 你会什么 | 你能做什么 | 功能 | 帮助 /.test (lower))
+return {type:"text", data:"我支持以下功能：\n【数学计算】四则、阶乘、根号、gcd/lcm、圆 / 三角 / 立方体几何 \n【知识问答】编程、科学、教育、商业、文娱 \n【联网搜索】本地无匹配自动跳转三大搜索引擎"};
+
+const geo = MathParser.parseGeometry(rawInput);
+if (geo) return {type:"calc", data:geo.formula};
+
+const expr = MathParser.extractExpr(rawInput);
+if (expr) {
+const res = MathParser.safeCalc(expr);
+if (res !== null) return {type:"calc", data:`${expr} = ${res}`};
+}
+
+const kbRes = SearchEngine.searchAllKB (rawInput, knowledgeBase);
+if (kbRes.length > 0) {
+const top = kbRes [0];
+if (top.score >= 5) {
+const recent = (GLOBAL_STATE.chatHistory || []).slice (-6).map (m => {
+try {
+return typeof m === 'string' ? m.toLowerCase () : (m.data ? String (m.data).toLowerCase () : "");
+} catch (e) { return '' }
+}).filter (Boolean);
+const candidate = top.code ? (top.answer + top.code).toLowerCase () : top.answer.toLowerCase ();
+const already = recent.some (r => r.includes (candidate) || candidate.includes (r));
+if (top.code) {
+return {type:"code", data:{ans:top.answer, code:top.code}};
+}
+const humanized = top.answer.replace (/(AI | 助手)/g, '').trim ();
+return {type:"text", data: humanized || top.answer};
+}
+}
+
+if (GLOBAL_STATE.enableWebSearch) {
+const web = await BaiduWebSearch.search(rawInput);
+if (web) return {type:"web", data:web};
+}
+
+return {type:"text", data:knowledgeBase.default[1].answer};
+
+}
+// ====================== 发送消息逻辑 ======================
+async function handleSend () {
+const input = document.getElementById ("messageInput");
+const text = input.value.trim ();
+if (!text) return;
+const filter = SensitiveFilter.check (text);
+if (filter.hit){
+MsgRenderer.addBlockTip (`拦截违规词：${filter.word}`);
+input.value="";
+return;
+}
+MsgRenderer.addText (text, "user");
+input.value="";
+MsgRenderer.showTyping ();
+setTimeout (async ()=>{
+const res = await generateReply (text);
+MsgRenderer.hideTyping ();
+switch (res.type){
+case "calc": MsgRenderer.addCalcResult (res.data); break;
+case "code": MsgRenderer.addWithCode (res.data.ans, res.data.code); break;
+case "web": MsgRenderer.addWebSearchTip (res.data); break;
+default: MsgRenderer.addText (res.data);
+}
+try {
+GLOBAL_STATE.chatHistory = GLOBAL_STATE.chatHistory || [];
+GLOBAL_STATE.chatHistory.push ({question:text, answer: (res.type==='code' ? res.data.ans : (res.data || ''))});
+if (GLOBAL_STATE.chatHistory.length>200) GLOBAL_STATE.chatHistory.shift ();
+StorageUtil.saveChatHistory (GLOBAL_STATE.chatHistory);
+} catch (e){console.warn (' 保存历史失败 ',e)}
+},1200);
+}
+// ====================== 页面初始化 ======================
+document.addEventListener ("DOMContentLoaded",()=>{
+function renderUserBar (){
+const bar = document.getElementById ("userBar");
+const u = StorageUtil.getUser ();
+if (u){
+bar.innerHTML = `<div class="user-info"><div class="user-avatar-small">${u.username[0].toUpperCase()}</div><span>${u.username}</span><button class="btn-logout-bar" onclick="StorageUtil.logout()">退出</button></div>`;
+}else{
+bar.innerHTML = `<a href="index.html">退出</a>`;
+}
+}
+// 手机版已删除 user-bar 渲染调用，注释保留不执行
+//renderUserBar ();
+const sendBtn = document.getElementById ("sendButton");
+const input = document.getElementById ("messageInput");
+const searchBtn = document.getElementById ("searchWebButton");
+const suggestions = document.querySelectorAll (".suggestion");
+sendBtn.onclick = handleSend;
+let isComposing = false;
+input.addEventListener ('compositionstart', ()=> isComposing = true);
+input.addEventListener ('compositionend', ()=> isComposing = false);
+input.addEventListener ('keyup', (e)=>{
+if (e.key === 'Enter' && !isComposing) {
+e.preventDefault ();
+handleSend ();
+}
+});
+function updateSearchBtnUI (){
+searchBtn.style.background = GLOBAL_STATE.enableWebSearch ? '#cfe8ff' : '#f0f0f0';
+searchBtn.title = GLOBAL_STATE.enableWebSearch ? ' 联网搜索：已开启（点击关闭）' : ' 联网搜索：已关闭（点击开启）';
+searchBtn.style.color = '#1b6ed8';
+}
+searchBtn.onclick = ()=>{
+GLOBAL_STATE.enableWebSearch = !GLOBAL_STATE.enableWebSearch;
+StorageUtil.setWebSearchSwitch (GLOBAL_STATE.enableWebSearch);
+updateSearchBtnUI ();
+MsgRenderer.addBlockTip (GLOBAL_STATE.enableWebSearch? ' 已开启联网搜索 ' : ' 已关闭联网搜索 ');
+};
+updateSearchBtnUI ();
+suggestions.forEach (s=>s.onclick=()=>{
+input.value = s.dataset.msg;
+handleSend ();
+});
+input.focus ();
+document.getElementById ("initialTime").innerText = MsgRenderer.getNowTime ();
+});
+console.log ("©2026 焦梓睿 手机简化版 V3.1");</script>
+
+</body>
+</html>

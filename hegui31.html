@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小香蕉AI助手 - 合规提示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .compliance-card {
+            width: 100%;
+            max-width: 580px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0.08);
+            color: #333;
+        }
+        .card-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+        .card-header h2 {
+            font-size: 22px;
+            color: #222;
+            font-weight: 600;
+        }
+        .card-content {
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+        .highlight-tip {
+            color: #ff7d00;
+            font-weight: 500;
+        }
+        .card-actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 10px 28px;
+            border-radius: 22px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+        }
+        .btn-primary {
+            background: #0099cc;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #0083b0;
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #0099cc;
+            border: 1px solid #0099cc;
+        }
+        .btn-secondary:hover {
+            background: #f0f8ff;
+        }
+        /* 新增第三种按钮样式，区分移动端入口 */
+        .btn-third {
+            background: #10b981;
+            color: #fff;
+        }
+        .btn-third:hover {
+            background: #059669;
+        }
+        @media (max-width: 768px) {
+            .compliance-card {
+                padding: 22px 18px;
+            }
+            .card-content {
+                padding: 16px;
+                font-size: 15px;
+            }
+        }
+    </style>
+    <link rel="icon" href="assets/logo.png" type="image/webp" />
+</head>
+<body>
+    <div class="compliance-card">
+        <div class="card-header">
+            <h2>服务合规提示</h2>
+        </div>
+        <div class="card-content">
+            <p>尊敬的用户：</p>
+            <p>本平台生成式大模型功能尚未完成国内备案与安全评估，暂不对境内用户开放使用。为保障合规访问，建议您使用平台<span class="highlight-tip">【全网信息检索 / 知识库资料查询】</span>工具，该功能仅做公开信息原文检索与来源整理，不属于生成式人工智能服务，可正常合规使用。</p>
+        </div>
+        <div class="card-actions">
+            <a href="smallbanana31.html" class="btn btn-primary">使用检索工具</a>
+            <a href="index.html" class="btn btn-secondary">返回首页</a>
+            <a href="smallbanana31phone.html" class="btn btn-third">移动端入口</a>
+        </div>
+    </div>
+</body>
+</html>

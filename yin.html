@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隐私政策 - 日历午后检索工具</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f7f8fa;color:#333;line-height:1.65;padding:20px 16px;max-width:800px;margin:0 auto;}
+h1{font-size:22px;text-align:center;margin-bottom:24px;color:#1a1a1a;}
+h2{font-size:17px;margin:22px 0 10px;color:#222;}
+p{margin-bottom:12px;font-size:15px;color:#444;}
+ul,ol{padding-left:1.5rem;margin:0.75rem 0 1rem;}
+li{margin-bottom:0.5rem;font-size:15px;color:#444;}
+strong{font-weight:600;}
+blockquote{border-left:4px solid #cbd5e1;padding:0.75rem 1rem;background:#f1f5f9;margin:1rem 0;color:#475569;}
+.content{background:#fff;padding:24px;border-radius:12px;box-shadow:0 1px 4px #00000012;}
+.footer-note{margin-top:24px;text-align:center;font-size:13px;color:#888;}
+</style>
+    <link rel="icon" href="assets/logo.png" type="image/webp" />
+</head>
+<body>
+<div class="content" id="mainContent">
+<!-- JS渲染输出内容，运营修改只改JS字符串 -->
+</div>
+<script src="assets/vendor/marked/marked.min.js"></script>
+<script>
+/* ========== 运营修改隐私政策，只编辑这个Markdown字符串 ========== */
+const MARKDOWN_CONTENT = `# 隐私政策
+> 生效日期：2026‑08‑18
+
+日历午后项目高度重视用户隐私保护，本政策说明本项目如何处理相关信息。
+
+## 一、信息收集说明
+> **本项目不会主动收集任何用户个人信息。**
+
+1. **不收集账号信息：** 已删除全部注册、登录功能，不存在用户名、密码采集逻辑。
+2. **对话记录：** 聊天历史只保存在**您自己的浏览器**，不会上传到任何远程服务器，项目后端接收不到你的对话内容。
+3. **不会主动采集：** 地理位置、设备ID、手机号、身份证等各类个人隐私信息完全不采集。
+4. **联网搜索跳转：** 点击联网搜索按钮，仅把你的查询词跳转至百度/必应/谷歌/360；跳转之后的行为，遵循对应搜索引擎自身隐私政策。
+
+## 二、信息用途
+- 对话记录仅在**你的本地浏览器**用于展示历史聊天，项目服务端无法获取。
+- 本项目不存在账号，因此没有账号身份核验相关逻辑。
+
+## 三、信息共享与披露
+本项目不会获取你的个人数据，因此不存在向第三方出售、出租、共享用户个人信息的行为。
+仅当你手动点击联网搜索按钮，查询词才会交给第三方搜索引擎。
+
+## 四、数据安全
+所有聊天记录存储于用户本地浏览器。
+互联网环境不存在绝对安全，请不要在输入框填写身份证、银行卡等高度敏感隐私内容。
+项目服务端不保存用户数据，不存在服务器泄露用户信息风险。
+
+## 五、用户权利
+清除浏览器缓存、清除站点本地存储，即可删除全部本地聊天记录。
+本项目无账号，不存在线上账号注销流程。
+
+## 六、未成年人
+未成年人请在监护人知情同意前提下访问使用本站。
+
+## 七、政策更新
+隐私政策更新后直接更新页面内容，页面发布即生效。
+
+## 八、联系
+如有疑问，可使用项目页面公示的QQ联系作者。
+
+> © 2026 焦梓睿 日历午后项目
+`;
+
+// 渲染逻辑，请勿修改
+marked.setOptions({
+    gfm:true,
+    breaks:true
+});
+document.getElementById('mainContent').innerHTML = marked.parse(MARKDOWN_CONTENT);
+</script>
+</body>
+</html>

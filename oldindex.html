@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日历午后助手 - 版本选择</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .logo {
+            font-size: 60px;
+            background: linear-gradient(135deg, #00b4db, #0083b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            margin-bottom: 20px;
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00b4db; }
+            to { text-shadow: 0 0 20px #0083b0, 0 0 30px #00b4db; }
+        }
+        
+        h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        /* 核心提示区域样式 */
+        .notice-banner {
+            background: rgba(0, 180, 219, 0.15);
+            border: 1px solid rgba(0, 180, 219, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px auto 40px;
+            max-width: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        .notice-icon {
+            font-size: 24px;
+            color: #00b4db;
+        }
+        
+        .notice-text {
+            font-size: 18px;
+            color: #e0f7fa;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        
+        /* 注册链接样式 */
+        .register-link {
+            color: #ff9966;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 2px solid rgba(255, 153, 102, 0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .register-link:hover {
+            color: #ffb88c;
+            border-bottom-color: #ffb88c;
+            text-shadow: 0 0 10px rgba(255, 153, 102, 0.5);
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .version-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .version-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            width: 320px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .version-card:hover {
+            transform: translateY(-10px);
+            border-color: #00b4db;
+            box-shadow: 0 15px 30px rgba(0, 180, 219, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .version-card h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .version-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .v2-badge {
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+        }
+        
+        .v3-badge {
+            background: linear-gradient(135deg, #00b4db, #0083b0);
+        }
+        
+        .version-features {
+            text-align: left;
+            margin: 20px 0;
+            color: #ddd;
+            list-style: none;
+        }
+        
+        .version-features li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .version-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00b4db;
+            font-weight: bold;
+        }
+        
+        .version-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #00b4db, #0083b0);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        
+        .version-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 180, 219, 0.4);
+        }
+        
+        .v2-button {
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+        }
+        
+        .v2-button:hover {
+            box-shadow: 0 10px 20px rgba(255, 94, 98, 0.4);
+        }
+        
+        .manual-links {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 40px 0;
+            border-left: 4px solid #00b4db;
+        }
+        
+        .manual-links h3 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .link-item {
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .link-text {
+            color: #ddd;
+            font-size: 16px;
+        }
+        
+        .link-button {
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #00b4db;
+            border: 1px solid #00b4db;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .link-button:hover {
+            background: #00b4db;
+            color: white;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .contact-info {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .watermark {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+            padding: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .version-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .version-card {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .logo {
+                font-size: 48px;
+            }
+            
+            .notice-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">日历午后助手-原小香蕉</div>
+        <h1>日历午后工具 - 版本选择</h1>
+        
+        <!-- 修改后的核心提示区域，包含注册超链接 -->
+        <div class="notice-banner">
+            <div class="notice-text">
+                该网站由焦梓睿制作，<a href="https://mb31500024.jzfkw.net/" class="register-link">前往个人网站</a>可以获得更好的体验
+            </div>
+        </div>
+        
+        <div class="version-container">
+            <div class="version-card" onclick="selectVersion('v2')">
+                <div class="version-badge v2-badge">版本 2.0</div>
+                <h2>日历午后 2.0</h2>
+                <p>基础助手版本</p>
+                
+                <ul class="version-features">
+                    <li>基础对话功能</li>
+                    <li>简洁的用户界面</li>
+                    <li>基本的回复能力</li>
+                    <li>适合简单对话需求</li>
+                </ul>
+                
+                <a href="https://riliwuhou.de5.net/hegui2.html" class="version-button v2-button">使用旧版</a>
+            </div>
+            
+            <div class="version-card" onclick="selectVersion('v3')">
+                <div class="version-badge v3-badge">版本 3.0</div>
+                <h2>日历午后 3.0</h2>
+                <p>增强助手版本</p>
+                
+                <ul class="version-features">
+                    <li>1000+问题知识库</li>
+                    <li>C++代码编写功能</li>
+                    <li>数学计算能力</li>
+                    <li>多领域专家问答</li>
+                    <li>现代化用户界面</li>
+                    <li>代码高亮显示</li>
+                </ul>
+                
+                <a href="https://riliwuhou.de5.net/hegui3.html" class="version-button">使用新版</a>
+            </div>
+        </div>
+        
+        <div class="manual-links">
+            <h3>更多链接：</h3>
+            <div class="link-item">
+                <div class="link-text">友商链接</div>
+                <a href="https://riliwuhou.de5.net/friends.html" class="link-button" target="_blank">访问链接</a>
+            </div>
+            <div class="link-item">
+                <div class="link-text">关于日历午后</div>
+                <a href="https://riliwuhou.de5.net/about.html" class="link-button" target="_blank">访问链接</a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>该网站由焦梓睿制作</p>
+            <div class="contact-info">
+                <p>如果您对该网站有兴趣，或者有任何建议和反馈，欢迎联系：</p>
+                <p>QQ: 19626733</p>
+                <p>邮箱: 19626733@qq.com</p>
+            </div>
+        </div>
+        
+        <div class="watermark">© 2026 焦梓睿. All rights reserved.</div>
+    </div>
+    
+    <script>
+        function selectVersion(version) {
+            if (version === 'v2') {
+                window.location.href = 'https://riliwuhou.de5.net/hegui2.html';
+            } else if (version === 'v3') {
+                window.location.href = 'https://riliwuhou.de5.net/hegui3.html';
+            }
+        }
+        
+        // 添加键盘快捷键支持
+        document.addEventListener('keydown', function(e) {
+            if (e.key === '1' || e.key === '2') {
+                selectVersion('v2');
+            } else if (e.key === '3' || e.key === '4') {
+                selectVersion('v3');
+            }
+        });
+        
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.version-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>
