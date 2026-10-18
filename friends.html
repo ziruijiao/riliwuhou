@@ -126,7 +126,6 @@
     </div>
 
     <script>
-        // 初始友链数据
         const initialLinks = [
             {
                 name: "工具大全",
@@ -172,7 +171,6 @@
             },
         ];
 
-        // 渲染友链函数
         function renderLinks(links) {
             const container = document.getElementById('links-container');
             container.innerHTML = ''; // 清空现有内容
@@ -181,8 +179,6 @@
                 const card = document.createElement('div');
                 card.className = 'bg-white rounded-xl shadow-sm border border-gray-100 p-6 transition-all duration-300 card-hover animate-fade-in flex flex-col h-full';
                 card.style.animationDelay = `${index * 0.1}s`;
-
-                // 生成标签 HTML
                 const tagsHtml = link.tags.map(tag => 
                     `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 mr-2">${tag}</span>`
                 ).join('');
@@ -211,18 +207,13 @@
                 container.appendChild(card);
             });
         }
-
-        // 初始化渲染
         document.addEventListener('DOMContentLoaded', () => {
             renderLinks(initialLinks);
         });
-
-        // 模态框控制
         const modal = document.getElementById('apply-modal');
 
         function openModal() {
             modal.classList.remove('hidden');
-            // 防止背景滚动
             document.body.style.overflow = 'hidden';
         }
 
@@ -230,8 +221,6 @@
             modal.classList.add('hidden');
             document.body.style.overflow = 'auto';
         }
-
-        // 复制 QQ 号功能
         function copyQQ() {
             const qq = "19626733";
             navigator.clipboard.writeText(qq).then(() => {
