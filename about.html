@@ -4,16 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>关于本站 - 小香蕉项目</title>
-    <!-- 复用原有站点的前端依赖，保持体验统一 -->
-    <script src="assets/vendor/tailwind/tailwindcss.js"></script>
     <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/site-styles.css">
     <style>
         /* 沿用原有站点的动画样式，保证交互一致性 */
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .animate-fade-in {
+        .motion-animation-fade-in {
             animation: fadeIn 0.6s ease-out forwards;
         }
         .card-hover:hover {
@@ -36,102 +35,102 @@
     </style>
 
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col">
+<body class="surface-background-gray-50 color-text-gray-800 typography-sans dimension-min-height-screen layout-flex layout-flex-column">
     <!-- 主内容区域 -->
-    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+    <main class="layout-flex-grow dimension-max-width-7xl spacing-margin-inline-auto spacing-padding-inline-4 responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 spacing-padding-block-12 dimension-width-full">
         <!-- 页面头部介绍 -->
-        <div class="text-center mb-16 animate-fade-in">
-            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-yellow-100 mb-4 overflow-hidden">
-                <img src="https://picui.ogmua.cn/s1/2026/08/08/6a772ba596015.webp" class="w-full h-full object-contain" alt="项目图标">
+        <div class="typography-align-center spacing-margin-bottom-16 motion-animation-fade-in">
+            <div class="layout-inline-flex layout-align-center layout-justify-center dimension-width-20 dimension-height-20 surface-radius-full surface-background-yellow-100 spacing-margin-bottom-4 layout-overflow-hidden">
+                <img src="https://picui.ogmua.cn/s1/2026/08/08/6a772ba596015.webp" class="dimension-width-full dimension-height-full media-object-fit-contain" alt="项目图标">
             </div>
-            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">关于小香蕉&日历午后项目</h2>
-            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            <h2 class="typography-size-3xl responsive-medium-typography-size-4xl typography-extrabold color-text-gray-900 spacing-margin-bottom-4">关于小香蕉&日历午后项目</h2>
+            <p class="typography-size-lg color-text-gray-600 dimension-max-width-2xl spacing-margin-inline-auto">
                 一个聚焦实用工具开发的独立项目，用轻量化的方案解决日常使用的小痛点
             </p>
         </div>
         <!-- 小香蕉稳定版链接卡片 -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-12 animate-fade-in card-hover" style="animation-delay: 0.1s;">
-            <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6">
-                <div class="flex-shrink-0 w-16 h-16 rounded-full bg-yellow-50 flex items-center justify-center overflow-hidden">
-                    <img src="./assets/logo.png" class="w-12 h-12 object-contain" alt="稳定版图标">
+        <div class="surface-background-white surface-radius-xl effect-shadow-sm border-width-1 color-border-gray-100 spacing-padding-6 spacing-margin-bottom-12 motion-animation-fade-in card-hover" style="animation-delay: 0.1s;">
+            <div class="layout-flex layout-flex-column responsive-small-layout-flex-row layout-align-center layout-stack-vertical-4 responsive-small-layout-stack-vertical-0 responsive-small-layout-stack-horizontal-6">
+                <div class="layout-flex-no-shrink dimension-width-16 dimension-height-16 surface-radius-full surface-background-yellow-50 layout-flex layout-align-center layout-justify-center layout-overflow-hidden">
+                    <img src="./assets/logo.png" class="dimension-width-12 dimension-height-12 media-object-fit-contain" alt="稳定版图标">
                 </div>
-                <div class="flex-grow text-center sm:text-left">
-                    <h3 class="text-xl font-bold text-gray-900 mb-2">小香蕉 稳定版</h3>
-                    <p class="text-gray-600">经过多轮迭代打磨的正式可用版本，无冗余功能，运行稳定流畅</p>
+                <div class="layout-flex-grow typography-align-center responsive-small-typography-align-left">
+                    <h3 class="typography-size-xl typography-bold color-text-gray-900 spacing-margin-bottom-2">小香蕉 稳定版</h3>
+                    <p class="color-text-gray-600">经过多轮迭代打磨的正式可用版本，无冗余功能，运行稳定流畅</p>
                 </div>
-                <a href="https://www.showyourcode.app/zh/share/762qvhmr4mnq47" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 bg-indigo-600 text-white rounded-full font-medium hover:bg-indigo-700 transition-all">
-                    <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>
+                <a href="https://www.showyourcode.app/zh/share/762qvhmr4mnq47" target="_blank" rel="noopener noreferrer" class="layout-inline-flex layout-align-center layout-justify-center spacing-padding-inline-6 spacing-padding-block-3 surface-background-indigo-600 color-text-white surface-radius-full typography-medium interaction-hover-surface-background-indigo-700 motion-transition-all">
+                    <i class="fa-solid fa-arrow-up-right-from-square spacing-margin-right-2"></i>
                     立即访问
                 </a>
             </div>
         </div>
         <!-- 项目历史时间线 -->
-        <div class="mb-16 animate-fade-in" style="animation-delay: 0.2s;">
-            <h3 class="text-2xl font-bold text-gray-900 mb-8 text-center">小香蕉 发展历程</h3>
-            <div class="relative pl-8 border-l-2 border-indigo-100 space-y-10">
+        <div class="spacing-margin-bottom-16 motion-animation-fade-in" style="animation-delay: 0.2s;">
+            <h3 class="typography-size-2xl typography-bold color-text-gray-900 spacing-margin-bottom-8 typography-align-center">小香蕉 发展历程</h3>
+            <div class="position-relative spacing-padding-left-8 border-width-left-2 color-border-indigo-100 layout-stack-vertical-10">
                 <!-- 动态历史事件将自动插入这里 -->
             </div>
         </div>
         <!-- 历史事件添加教程 -->
         
         <!-- 联系方式模块 -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 animate-fade-in" style="animation-delay: 0.4s;">
-            <h3 class="text-xl font-bold text-gray-900 mb-6 text-center">联系我们</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <a href="https://github.com/ziruijiao" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-4 p-4 rounded-lg hover:bg-gray-50 transition-colors">
-                    <i class="fa-brands fa-github text-3xl text-gray-800"></i>
+        <div class="surface-background-white surface-radius-xl effect-shadow-sm border-width-1 color-border-gray-100 spacing-padding-6 motion-animation-fade-in" style="animation-delay: 0.4s;">
+            <h3 class="typography-size-xl typography-bold color-text-gray-900 spacing-margin-bottom-6 typography-align-center">联系我们</h3>
+            <div class="layout-grid layout-grid-columns-1 responsive-small-layout-grid-columns-2 layout-gap-6">
+                <a href="https://github.com/ziruijiao" target="_blank" rel="noopener noreferrer" class="layout-flex layout-align-center layout-stack-horizontal-4 spacing-padding-4 surface-radius-lg interaction-hover-surface-background-gray-50 motion-transition-colors">
+                    <i class="fa-brands fa-github typography-size-3xl color-text-gray-800"></i>
                     <div>
-                        <p class="font-medium text-gray-900">GitHub 主页</p>
-                        <p class="text-sm text-gray-500">查看项目全部开源代码</p>
+                        <p class="typography-medium color-text-gray-900">GitHub 主页</p>
+                        <p class="typography-size-sm color-text-gray-500">查看项目全部开源代码</p>
                     </div>
                 </a>
-                <button onclick="openQQModal()" class="flex items-center space-x-4 p-4 rounded-lg hover:bg-gray-50 transition-colors text-left">
-                    <i class="fa-brands fa-qq text-3xl text-indigo-600"></i>
+                <button onclick="openQQModal()" class="layout-flex layout-align-center layout-stack-horizontal-4 spacing-padding-4 surface-radius-lg interaction-hover-surface-background-gray-50 motion-transition-colors typography-align-left">
+                    <i class="fa-brands fa-qq typography-size-3xl color-text-indigo-600"></i>
                     <div>
-                        <p class="font-medium text-gray-900">QQ 联系</p>
-                        <p class="text-sm text-gray-500">项目交流与建议反馈</p>
+                        <p class="typography-medium color-text-gray-900">QQ 联系</p>
+                        <p class="typography-size-sm color-text-gray-500">项目交流与建议反馈</p>
                     </div>
                 </button>
             </div>
         </div>
     </main>
-<footer class="bg-white border-t border-gray-200 mt-auto">
-    <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
-        <p class="text-gray-500 text-sm">&copy; 2026 焦梓睿。 All rights reserved.备案号：海外服务器，无需备案</p>
-        <div class="flex flex-wrap items-center gap-6 mt-4 md:mt-0">
-            <a href="friends.html" class="text-gray-400 hover:text-indigo-600 text-sm transition-colors">友情链接</a>
-            <a href="choose.html" class="text-gray-400 hover:text-indigo-600 text-sm transition-colors">更多版本</a>
-            <a href="xie.html" class="text-gray-400 hover:text-indigo-600 text-sm transition-colors">用户协议</a>
-            <a href="yin.html" class="text-gray-400 hover:text-indigo-600 text-sm transition-colors">隐私政策</a>
-            <a href="https://github.com/ziruijiao" class="text-gray-400 hover:text-gray-500"><i class="fa-brands fa-github text-xl"></i></a>
+<footer class="surface-background-white border-width-top-1 color-border-gray-200 spacing-margin-top-auto">
+    <div class="dimension-max-width-7xl spacing-margin-inline-auto spacing-padding-block-8 spacing-padding-inline-4 responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 layout-flex layout-flex-column responsive-medium-layout-flex-row layout-justify-between layout-align-center">
+        <p class="color-text-gray-500 typography-size-sm">&copy; 2026 焦梓睿。 All rights reserved.备案号：海外服务器，无需备案</p>
+        <div class="layout-flex layout-flex-wrap layout-align-center layout-gap-6 spacing-margin-top-4 responsive-medium-spacing-margin-top-0">
+            <a href="friends.html" class="color-text-gray-400 interaction-hover-color-text-indigo-600 typography-size-sm motion-transition-colors">友情链接</a>
+            <a href="choose.html" class="color-text-gray-400 interaction-hover-color-text-indigo-600 typography-size-sm motion-transition-colors">更多版本</a>
+            <a href="xie.html" class="color-text-gray-400 interaction-hover-color-text-indigo-600 typography-size-sm motion-transition-colors">用户协议</a>
+            <a href="yin.html" class="color-text-gray-400 interaction-hover-color-text-indigo-600 typography-size-sm motion-transition-colors">隐私政策</a>
+            <a href="https://github.com/ziruijiao" class="color-text-gray-400 interaction-hover-color-text-gray-500"><i class="fa-brands fa-github typography-size-xl"></i></a>
         </div>
     </div>
 </footer>
     <!-- QQ联系方式模态框 -->
-    <div id="qq-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="qq-modal-title" role="dialog" aria-modal="true">
-        <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" onclick="closeQQModal()"></div>
-        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
-            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full">
-                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
-                    <div class="sm:flex sm:items-start">
-                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-indigo-100 sm:mx-0 sm:h-10 sm:w-10">
-                            <i class="fa-solid fa-circle-info text-indigo-600"></i>
+    <div id="qq-modal" class="position-fixed position-inset-0 layer-50 visibility-hidden layout-overflow-y-auto" aria-labelledby="qq-modal-title" role="dialog" aria-modal="true">
+        <div class="position-fixed position-inset-0 surface-background-gray-500 surface-background-opacity-75 motion-transition-opacity" onclick="closeQQModal()"></div>
+        <div class="layout-flex layout-align-end layout-justify-center dimension-min-height-screen spacing-padding-top-4 spacing-padding-inline-4 spacing-padding-bottom-20 typography-align-center responsive-small-layout-block responsive-small-spacing-padding-0">
+            <span class="visibility-hidden responsive-small-layout-inline-block responsive-small-typography-align-middle responsive-small-dimension-height-screen" aria-hidden="true">&#8203;</span>
+            <div class="layout-inline-block typography-align-bottom surface-background-white surface-radius-2xl typography-align-left layout-overflow-hidden effect-shadow-xl motion-transform motion-transition-all responsive-small-spacing-margin-block-8 responsive-small-typography-align-middle responsive-small-dimension-max-width-lg dimension-width-full">
+                <div class="surface-background-white spacing-padding-inline-4 spacing-padding-top-5 spacing-padding-bottom-4 responsive-small-spacing-padding-6 responsive-small-spacing-padding-bottom-4">
+                    <div class="responsive-small-layout-flex responsive-small-layout-align-start">
+                        <div class="spacing-margin-inline-auto layout-flex-no-shrink layout-flex layout-align-center layout-justify-center dimension-height-12 dimension-width-12 surface-radius-full surface-background-indigo-100 responsive-small-spacing-margin-inline-0 responsive-small-dimension-height-10 responsive-small-dimension-width-10">
+                            <i class="fa-solid fa-circle-info color-text-indigo-600"></i>
                         </div>
-                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
-                            <h3 class="text-lg leading-6 font-medium text-gray-900" id="qq-modal-title">联系QQ</h3>
-                            <div class="mt-4">
-                                <p class="text-sm text-gray-600">如果有项目建议、功能反馈或者合作意向，可以添加以下QQ：</p>
-                                <p class="text-xl font-bold my-4 select-all">19626733</p>
+                        <div class="spacing-margin-top-3 typography-align-center responsive-small-spacing-margin-top-0 responsive-small-spacing-margin-left-4 responsive-small-typography-align-left dimension-width-full">
+                            <h3 class="typography-size-lg typography-line-height-6 typography-medium color-text-gray-900" id="qq-modal-title">联系QQ</h3>
+                            <div class="spacing-margin-top-4">
+                                <p class="typography-size-sm color-text-gray-600">如果有项目建议、功能反馈或者合作意向，可以添加以下QQ：</p>
+                                <p class="typography-size-xl typography-bold spacing-margin-block-4 interaction-select-all">19626733</p>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
-                    <button type="button" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:ml-3 sm:w-auto sm:text-sm" onclick="copyQQ()">
+                <div class="surface-background-gray-50 spacing-padding-inline-4 spacing-padding-block-3 responsive-small-spacing-padding-inline-6 responsive-small-layout-flex responsive-small-layout-flex-row-reverse">
+                    <button type="button" class="dimension-width-full layout-inline-flex layout-justify-center surface-radius-md border-width-1 color-border-transparent effect-shadow-sm spacing-padding-inline-4 spacing-padding-block-2 surface-background-indigo-600 typography-size-base typography-medium color-text-white interaction-hover-surface-background-indigo-700 interaction-focus-outline-none interaction-focus-effect-ring-2 interaction-focus-effect-ring-offset-2 interaction-focus-effect-ring-indigo-500 responsive-small-spacing-margin-left-3 responsive-small-dimension-width-auto responsive-small-typography-size-sm" onclick="copyQQ()">
                         复制 QQ 号
                     </button>
-                    <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm" onclick="closeQQModal()">
+                    <button type="button" class="spacing-margin-top-3 dimension-width-full layout-inline-flex layout-justify-center surface-radius-md border-width-1 color-border-gray-300 effect-shadow-sm spacing-padding-inline-4 spacing-padding-block-2 surface-background-white typography-size-base typography-medium color-text-gray-700 interaction-hover-surface-background-gray-50 interaction-focus-outline-none interaction-focus-effect-ring-2 interaction-focus-effect-ring-offset-2 interaction-focus-effect-ring-indigo-500 responsive-small-spacing-margin-top-0 responsive-small-spacing-margin-left-3 responsive-small-dimension-width-auto responsive-small-typography-size-sm" onclick="closeQQModal()">
                         关闭
                     </button>
                 </div>
@@ -182,16 +181,17 @@
         ];
         // 自动渲染历史时间线
         function renderTimeline(events) {
-            const container = document.querySelector('.border-l-2.border-indigo-100');
+            const container = document.querySelector('.border-width-left-2.color-border-indigo-100');
+            if (!container) return;
             events.forEach((event, index) => {
                 const item = document.createElement('div');
-                item.className = 'timeline-item relative pl-8 animate-fade-in';
+                item.className = 'timeline-item position-relative spacing-padding-left-8 motion-animation-fade-in';
                 item.style.animationDelay = `${index * 0.15}s`;
                 item.innerHTML = `
-                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 card-hover">
-                        <span class="text-sm font-medium text-indigo-600">${event.date}</span>
-                        <h4 class="text-lg font-bold text-gray-900 mt-1 mb-2">${event.title}</h4>
-                        <p class="text-gray-600 text-sm">${event.description}</p>
+                    <div class="surface-background-white surface-radius-xl effect-shadow-sm border-width-1 color-border-gray-100 spacing-padding-5 card-hover">
+                        <span class="typography-size-sm typography-medium color-text-indigo-600">${event.date}</span>
+                        <h4 class="typography-size-lg typography-bold color-text-gray-900 spacing-margin-top-1 spacing-margin-bottom-2">${event.title}</h4>
+                        <p class="color-text-gray-600 typography-size-sm">${event.description}</p>
                     </div>
                 `;
                 container.appendChild(item);
@@ -200,11 +200,13 @@
         // 模态框控制逻辑
         const modal = document.getElementById('qq-modal');
         function openQQModal() {
-            modal.classList.remove('hidden');
+            if (!modal) return;
+            modal.classList.remove('visibility-hidden');
             document.body.style.overflow = 'hidden';
         }
         function closeQQModal() {
-            modal.classList.add('hidden');
+            if (!modal) return;
+            modal.classList.add('visibility-hidden');
             document.body.style.overflow = 'auto';
         }
         function copyQQ() {
@@ -222,7 +224,7 @@
         });
         // ESC快捷键关闭模态框
         document.addEventListener('keydown', function(event) {
-            if (event.key === "Escape" && !modal.classList.contains('hidden')) {
+            if (modal && event.key === "Escape" && !modal.classList.contains('visibility-hidden')) {
                 closeQQModal();
             }
         });

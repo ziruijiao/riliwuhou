@@ -5,33 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>欢迎来到焦梓睿的网站</title>
-    <!-- 引入 TailwindCSS -->
-    <script src="assets/vendor/tailwind/tailwindcss.js"></script>
     <!-- 引入 Font Awesome 图标库 -->
     <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
-    <!-- 自定义配置 Tailwind -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#4F46E5',
-                        secondary: '#10B981',
-                    },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="assets/css/site-styles.css">
     <style>
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -53,62 +29,62 @@
         }
     </style>
 </head>
-<body class="antialiased text-gray-800">
+<body class="typography-antialiased color-text-gray-800">
 
     <!-- 主容器 -->
-    <main class="w-full max-w-2xl px-4">
-        <div class="glass-card rounded-3xl p-8 md:p-12 text-center animate-fade-in-up relative overflow-hidden">
+    <main class="dimension-width-full dimension-max-width-2xl spacing-padding-inline-4">
+        <div class="glass-card surface-radius-3xl spacing-padding-8 responsive-medium-spacing-padding-12 typography-align-center motion-animation-fade-in-up position-relative layout-overflow-hidden">
             
             <!-- 装饰背景圆 -->
-            <div class="absolute top-0 left-0 w-32 h-32 bg-primary/10 rounded-full -translate-x-1/2 -translate-y-1/2 blur-2xl"></div>
-            <div class="absolute bottom-0 right-0 w-40 h-40 bg-secondary/10 rounded-full translate-x-1/2 translate-y-1/2 blur-2xl"></div>
+            <div class="position-absolute position-top-0 position-left-0 dimension-width-32 dimension-height-32 surface-background-primary-opacity-10 surface-radius-full motion--translate-x-1-2 motion--translate-y-1-2 effect-blur-2xl"></div>
+            <div class="position-absolute position-bottom-0 position-right-0 dimension-width-40 dimension-height-40 surface-background-secondary-opacity-10 surface-radius-full motion-translate-x-1-2 motion-translate-y-1-2 effect-blur-2xl"></div>
 
             <!-- 图标区域 -->
-            <div class="mb-6 inline-flex items-center justify-center w-20 h-20 rounded-full bg-indigo-50 text-primary text-3xl animate-pulse-slow">
+            <div class="spacing-margin-bottom-6 layout-inline-flex layout-align-center layout-justify-center dimension-width-20 dimension-height-20 surface-radius-full surface-background-indigo-50 color-text-primary typography-size-3xl motion-animation-pulse-slow">
                 <i class="fa-solid fa-code"></i>
             </div>
 
             <!-- 标题区域 (H1) -->
-            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+            <h1 class="typography-size-3xl responsive-medium-typography-size-4xl typography-bold color-text-gray-900 spacing-margin-bottom-4 typography-line-height-tight">
                 欢迎来到这是焦梓睿的专属网站
             </h1>
 
             <!-- 状态标签 -->
-            <div class="mb-6">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800 border border-yellow-200">
-                    <i class="fa-solid fa-clock mr-2"></i> 还未正式上线
+            <div class="spacing-margin-bottom-6">
+                <span class="layout-inline-flex layout-align-center spacing-padding-inline-3 spacing-padding-block-1 surface-radius-full typography-size-sm typography-medium surface-background-yellow-100 color-text-yellow-800 border-width-1 color-border-yellow-200">
+                    <i class="fa-solid fa-clock spacing-margin-right-2"></i> 还未正式上线
                 </span>
             </div>
 
             <!-- 描述文本 -->
-            <p class="text-lg text-gray-600 mb-8 max-w-lg mx-auto">
+            <p class="typography-size-lg color-text-gray-600 spacing-margin-bottom-8 dimension-max-width-lg spacing-margin-inline-auto">
                 如果你对网站有兴趣，或者有任何合作意向，欢迎随时联系我。
             </p>
 
             <!-- 联系方式按钮 -->
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <div class="layout-flex layout-flex-column responsive-small-layout-flex-row layout-gap-4 layout-justify-center layout-align-center">
                 <a href="https://qm.qq.com/q/RogaUwgFOY" target="_blank" 
-                   class="contact-btn group relative inline-flex items-center justify-center px-8 py-3 text-base font-medium text-white bg-primary rounded-full transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
-                    <i class="fa-brands fa-qq mr-2 text-xl"></i>
+                   class="contact-btn interaction-group position-relative layout-inline-flex layout-align-center layout-justify-center spacing-padding-inline-8 spacing-padding-block-3 typography-size-base typography-medium color-text-white surface-background-primary surface-radius-full motion-transition-all motion-duration-300 motion-easing-in-out interaction-focus-outline-none interaction-focus-effect-ring-2 interaction-focus-effect-ring-offset-2 interaction-focus-effect-ring-primary">
+                    <i class="fa-brands fa-qq spacing-margin-right-2 typography-size-xl"></i>
                     联系 QQ: 19626733
-                    <span class="absolute inset-0 rounded-full ring-2 ring-white/20 group-hover:ring-white/40 transition-all"></span>
+                    <span class="position-absolute position-inset-0 surface-radius-full effect-ring-2 effect-ring-white-20 interaction-group-hover-effect-ring-white-40 motion-transition-all"></span>
                 </a>
                 
-                <button onclick="copyQQ()" class="inline-flex items-center justify-center px-6 py-3 text-base font-medium text-gray-700 bg-white border border-gray-300 rounded-full hover:bg-gray-50 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
-                    <i class="fa-regular fa-copy mr-2"></i>
+                <button onclick="copyQQ()" class="layout-inline-flex layout-align-center layout-justify-center spacing-padding-inline-6 spacing-padding-block-3 typography-size-base typography-medium color-text-gray-700 surface-background-white border-width-1 color-border-gray-300 surface-radius-full interaction-hover-surface-background-gray-50 motion-transition-colors motion-duration-200 interaction-focus-outline-none interaction-focus-effect-ring-2 interaction-focus-effect-ring-offset-2 interaction-focus-effect-ring-gray-500">
+                    <i class="fa-regular fa-copy spacing-margin-right-2"></i>
                     复制号码
                 </button>
             </div>
 
             <!-- 提示消息容器 -->
-            <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg opacity-0 transition-opacity duration-300 pointer-events-none z-50 flex items-center">
-                <i class="fa-solid fa-check-circle text-green-400 mr-2"></i>
+            <div id="toast" class="position-fixed position-bottom-5 position-left-1-2 motion-transform motion--translate-x-1-2 surface-background-gray-800 color-text-white spacing-padding-inline-6 spacing-padding-block-3 surface-radius-lg effect-shadow-lg effect-opacity-0 motion-transition-opacity motion-duration-300 interaction-no-pointer-events layer-50 layout-flex layout-align-center">
+                <i class="fa-solid fa-check-circle color-text-green-400 spacing-margin-right-2"></i>
                 <span>QQ号已复制到剪贴板</span>
             </div>
         </div>
 
         <!-- 页脚 -->
-        <footer class="mt-8 text-center text-gray-500 text-sm">
+        <footer class="spacing-margin-top-8 typography-align-center color-text-gray-500 typography-size-sm">
             <p>&copy; 2026 焦梓睿. All rights reserved.</p>
         </footer>
     </main>
@@ -139,12 +115,12 @@
         // 显示提示框
         function showToast() {
             const toast = document.getElementById('toast');
-            toast.classList.remove('opacity-0');
-            toast.classList.add('opacity-100');
+            toast.classList.remove('effect-opacity-0');
+            toast.classList.add('effect-opacity-100');
             
             setTimeout(() => {
-                toast.classList.remove('opacity-100');
-                toast.classList.add('opacity-0');
+                toast.classList.remove('effect-opacity-100');
+                toast.classList.add('effect-opacity-0');
             }, 2000);
         }
     </script>

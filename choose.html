@@ -4,17 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>日历午后助手 - 版本选择</title>
-    <!-- 引入和friends.html完全一致的Tailwind CSS -->
-    <script src="assets/vendor/tailwind/tailwindcss.js"></script>
     <!-- 引入和friends.html完全一致的Font Awesome图标库 -->
     <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/site-styles.css">
     <style>
         /* 沿用friends.html的自定义动画，保证全站动画风格统一 */
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .animate-fade-in {
+        .motion-animation-fade-in {
             animation: fadeIn 0.6s ease-out forwards;
         }
         /* 沿用friends.html的卡片悬浮效果 */
@@ -25,127 +24,127 @@
     </style>
     <link rel="icon" href="assets/logo.png" type="image/webp" />
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col">
+<body class="surface-background-gray-50 color-text-gray-800 typography-sans dimension-min-height-screen layout-flex layout-flex-column">
     <!-- 主内容区域，使用和友链页完全一致的容器规范 -->
-    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+    <main class="layout-flex-grow dimension-max-width-7xl spacing-margin-inline-auto spacing-padding-inline-4 responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 spacing-padding-block-12 dimension-width-full">
         <!-- 标题与介绍区域 -->
-        <div class="text-center mb-12 animate-fade-in">
-            <div class="logo text-6xl bg-gradient-to-r from-indigo-600 to-indigo-500 bg-clip-text text-transparent font-bold mb-4">日历午后助手</div>
-            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">版本选择</h2>
-            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        <div class="typography-align-center spacing-margin-bottom-12 motion-animation-fade-in">
+            <div class="logo typography-size-6xl surface-background-gradient-to-r surface-gradient-start-indigo-600 surface-gradient-end-indigo-500 typography-background-clip-text color-text-transparent typography-bold spacing-margin-bottom-4">日历午后助手</div>
+            <h2 class="typography-size-3xl responsive-medium-typography-size-4xl typography-extrabold color-text-gray-900 spacing-margin-bottom-4">版本选择</h2>
+            <p class="typography-size-lg color-text-gray-600 dimension-max-width-2xl spacing-margin-inline-auto">
                 我们提供两个不同定位的助手版本，你可以按需选择最适合自己的使用体验。
             </p>
         </div>
         <!-- 核心提示区域 -->
-        <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 max-w-3xl mx-auto mb-12 animate-fade-in" style="animation-delay: 0.1s;">
-            <div class="flex items-center gap-3">
-                <i class="fa-solid fa-circle-info text-indigo-600 text-xl"></i>
-                <p class="text-sm text-indigo-700">
-                    该网站由焦梓睿制作，<a href="https://mb31500024.jzfkw.net/" class="font-bold text-indigo-600 hover:text-indigo-800 underline transition-colors">前往个人网站</a>可以获得更好的体验
+        <div class="surface-background-indigo-50 border-width-left-4 color-border-indigo-500 spacing-padding-4 dimension-max-width-3xl spacing-margin-inline-auto spacing-margin-bottom-12 motion-animation-fade-in" style="animation-delay: 0.1s;">
+            <div class="layout-flex layout-align-center layout-gap-3">
+                <i class="fa-solid fa-circle-info color-text-indigo-600 typography-size-xl"></i>
+                <p class="typography-size-sm color-text-indigo-700">
+                    该网站由焦梓睿制作，<a href="https://mb31500024.jzfkw.net/" class="typography-bold color-text-indigo-600 interaction-hover-color-text-indigo-800 typography-underline motion-transition-colors">前往个人网站</a>可以获得更好的体验
                 </p>
             </div>
         </div>
-        <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 max-w-3xl mx-auto mb-12 animate-fade-in" style="animation-delay: 0.1s;">
-            <div class="flex items-center gap-3">
-                <i class="fa-solid fa-circle-info text-indigo-600 text-xl"></i>
-                <p class="text-sm text-indigo-700">
-                <a href="oldindex.html" class="font-bold text-indigo-600 hover:text-indigo-800 underline transition-colors">切换到旧版首页（不再维护）</a>
+        <div class="surface-background-indigo-50 border-width-left-4 color-border-indigo-500 spacing-padding-4 dimension-max-width-3xl spacing-margin-inline-auto spacing-margin-bottom-12 motion-animation-fade-in" style="animation-delay: 0.1s;">
+            <div class="layout-flex layout-align-center layout-gap-3">
+                <i class="fa-solid fa-circle-info color-text-indigo-600 typography-size-xl"></i>
+                <p class="typography-size-sm color-text-indigo-700">
+                <a href="oldindex.html" class="typography-bold color-text-indigo-600 interaction-hover-color-text-indigo-800 typography-underline motion-transition-colors">切换到旧版首页（不再维护）</a>
                 </p>
             </div>
         </div>
-        <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 max-w-3xl mx-auto mb-12 animate-fade-in" style="animation-delay: 0.1s;">
-            <div class="flex items-center gap-3">
-                <i class="fa-solid fa-circle-info text-indigo-600 text-xl"></i>
-                <p class="text-sm text-indigo-700">
+        <div class="surface-background-indigo-50 border-width-left-4 color-border-indigo-500 spacing-padding-4 dimension-max-width-3xl spacing-margin-inline-auto spacing-margin-bottom-12 motion-animation-fade-in" style="animation-delay: 0.1s;">
+            <div class="layout-flex layout-align-center layout-gap-3">
+                <i class="fa-solid fa-circle-info color-text-indigo-600 typography-size-xl"></i>
+                <p class="typography-size-sm color-text-indigo-700">
                 改网站在国内没有ai能力，部分老旧页面更新不及时，开发组精力有限对于不影响实际使用的内容可能会选择不修复，请以实际为准。
                 </p>
             </div>
         </div>
-        <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 max-w-3xl mx-auto mb-12 animate-fade-in" style="animation-delay: 0.1s;">
-            <div class="flex items-center gap-3">
-                <i class="fa-solid fa-circle-info text-indigo-600 text-xl"></i>
-                <p class="text-sm text-indigo-700">
+        <div class="surface-background-indigo-50 border-width-left-4 color-border-indigo-500 spacing-padding-4 dimension-max-width-3xl spacing-margin-inline-auto spacing-margin-bottom-12 motion-animation-fade-in" style="animation-delay: 0.1s;">
+            <div class="layout-flex layout-align-center layout-gap-3">
+                <i class="fa-solid fa-circle-info color-text-indigo-600 typography-size-xl"></i>
+                <p class="typography-size-sm color-text-indigo-700">
                新版主页预计10月发布，请稍安勿躁哦。
                 </p>
             </div>
         </div>
         <!-- 版本选择卡片区域，复用全站统一的卡片样式 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
+        <div class="layout-grid layout-grid-columns-1 responsive-medium-layout-grid-columns-2 layout-gap-8 dimension-max-width-4xl spacing-margin-inline-auto spacing-margin-bottom-16">
             <!-- 2.0版本卡片 -->
-            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 transition-all duration-300 card-hover animate-fade-in flex flex-col h-full" style="animation-delay: 0.2s;">
-                <h3 class="text-2xl font-bold text-gray-900 mb-2">日历午后 2.0</h3>
-                <p class="text-gray-600 mb-4">基础助手版本</p>
-                <ul class="space-y-3 text-sm text-gray-600 mb-6 flex-grow">
-                    <li class="flex items-start gap-2">
-                        <i class="fa-solid fa-check text-indigo-600 mt-0.5"></i>
+            <div class="surface-background-white surface-radius-xl effect-shadow-sm border-width-1 color-border-gray-100 spacing-padding-6 motion-transition-all motion-duration-300 card-hover motion-animation-fade-in layout-flex layout-flex-column dimension-height-full" style="animation-delay: 0.2s;">
+                <h3 class="typography-size-2xl typography-bold color-text-gray-900 spacing-margin-bottom-2">日历午后 2.0</h3>
+                <p class="color-text-gray-600 spacing-margin-bottom-4">基础助手版本</p>
+                <ul class="layout-stack-vertical-3 typography-size-sm color-text-gray-600 spacing-margin-bottom-6 layout-flex-grow">
+                    <li class="layout-flex layout-align-start layout-gap-2">
+                        <i class="fa-solid fa-check color-text-indigo-600 spacing-margin-top-0.5"></i>
                         基础对话功能
                     </li>
-                    <li class="flex items-start gap-2">
-                        <i class="fa-solid fa-check text-indigo-600 mt-0.5"></i>
+                    <li class="layout-flex layout-align-start layout-gap-2">
+                        <i class="fa-solid fa-check color-text-indigo-600 spacing-margin-top-0.5"></i>
                         简洁的用户界面
                     </li>
-                    <li class="flex items-start gap-2">
-                        <i class="fa-solid fa-check text-indigo-600 mt-0.5"></i>
+                    <li class="layout-flex layout-align-start layout-gap-2">
+                        <i class="fa-solid fa-check color-text-indigo-600 spacing-margin-top-0.5"></i>
                         基本的回复能力
                     </li>
-                    <li class="flex items-start gap-2">
-                        <i class="fa-solid fa-check text-indigo-600 mt-0.5"></i>
+                    <li class="layout-flex layout-align-start layout-gap-2">
+                        <i class="fa-solid fa-check color-text-indigo-600 spacing-margin-top-0.5"></i>
                         适合简单对话需求
                     </li>
-                    <li class="flex items-start gap-2">
-                        <i class="fa-solid fa-check text-indigo-600 mt-0.5"></i>
+                    <li class="layout-flex layout-align-start layout-gap-2">
+                        <i class="fa-solid fa-check color-text-indigo-600 spacing-margin-top-0.5"></i>
                         不再提供维护
                     </li>
                 </ul>
-                <a href="hegui2.html" class="group relative inline-flex items-center justify-center px-6 py-3 text-base font-medium text-white bg-sky-500 rounded-full hover:bg-sky-600 transition-all duration-300 shadow-lg">
+                <a href="hegui2.html" class="interaction-group position-relative layout-inline-flex layout-align-center layout-justify-center spacing-padding-inline-6 spacing-padding-block-3 typography-size-base typography-medium color-text-white surface-background-sky-500 surface-radius-full interaction-hover-surface-background-sky-600 motion-transition-all motion-duration-300 effect-shadow-lg">
                     使用旧版
                 </a>
             </div>
             <!-- 3.0版本卡片 -->
-            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 transition-all duration-300 card-hover animate-fade-in flex flex-col h-full" style="animation-delay: 0.3s;">
-                <h3 class="text-2xl font-bold text-gray-900 mb-2">日历午后 3.1</h3>
-                <p class="text-gray-600 mb-4">增强助手版本</p>
-                <ul class="space-y-3 text-sm text-gray-600 mb-6 flex-grow">
-                    <li class="flex items-start gap-2">
-                        <i class="fa-solid fa-check text-indigo-600 mt-0.5"></i>
+            <div class="surface-background-white surface-radius-xl effect-shadow-sm border-width-1 color-border-gray-100 spacing-padding-6 motion-transition-all motion-duration-300 card-hover motion-animation-fade-in layout-flex layout-flex-column dimension-height-full" style="animation-delay: 0.3s;">
+                <h3 class="typography-size-2xl typography-bold color-text-gray-900 spacing-margin-bottom-2">日历午后 3.1</h3>
+                <p class="color-text-gray-600 spacing-margin-bottom-4">增强助手版本</p>
+                <ul class="layout-stack-vertical-3 typography-size-sm color-text-gray-600 spacing-margin-bottom-6 layout-flex-grow">
+                    <li class="layout-flex layout-align-start layout-gap-2">
+                        <i class="fa-solid fa-check color-text-indigo-600 spacing-margin-top-0.5"></i>
                         1000+问题知识库
                     </li>
-                    <li class="flex items-start gap-2">
-                        <i class="fa-solid fa-check text-indigo-600 mt-0.5"></i>
+                    <li class="layout-flex layout-align-start layout-gap-2">
+                        <i class="fa-solid fa-check color-text-indigo-600 spacing-margin-top-0.5"></i>
                         C++代码编写功能
                     </li>
-                    <li class="flex items-start gap-2">
-                        <i class="fa-solid fa-check text-indigo-600 mt-0.5"></i>
+                    <li class="layout-flex layout-align-start layout-gap-2">
+                        <i class="fa-solid fa-check color-text-indigo-600 spacing-margin-top-0.5"></i>
                         数学计算能力
                     </li>
-                    <li class="flex items-start gap-2">
-                        <i class="fa-solid fa-check text-indigo-600 mt-0.5"></i>
+                    <li class="layout-flex layout-align-start layout-gap-2">
+                        <i class="fa-solid fa-check color-text-indigo-600 spacing-margin-top-0.5"></i>
                         多领域专家问答
                     </li>
-                    <li class="flex items-start gap-2">
-                        <i class="fa-solid fa-check text-indigo-600 mt-0.5"></i>
+                    <li class="layout-flex layout-align-start layout-gap-2">
+                        <i class="fa-solid fa-check color-text-indigo-600 spacing-margin-top-0.5"></i>
                         现代化用户界面
                     </li>
-                    <li class="flex items-start gap-2">
-                        <i class="fa-solid fa-check text-indigo-600 mt-0.5"></i>
+                    <li class="layout-flex layout-align-start layout-gap-2">
+                        <i class="fa-solid fa-check color-text-indigo-600 spacing-margin-top-0.5"></i>
                         代码高亮显示
                     </li>
                 </ul>
-                <a href="hegui31.html" class="group relative inline-flex items-center justify-center px-6 py-3 text-base font-medium text-white bg-sky-500 rounded-full hover:bg-sky-600 transition-all duration-300 shadow-lg hover:shadow-sky-500/30">
+                <a href="hegui31.html" class="interaction-group position-relative layout-inline-flex layout-align-center layout-justify-center spacing-padding-inline-6 spacing-padding-block-3 typography-size-base typography-medium color-text-white surface-background-sky-500 surface-radius-full interaction-hover-surface-background-sky-600 motion-transition-all motion-duration-300 effect-shadow-lg interaction-hover-effect-shadow-sky-500/30">
                     使用新版
                 </a>
             </div>
         </div>
     </main>
-<footer class="bg-white border-t border-gray-200 mt-auto">
-    <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
-        <p class="text-gray-500 text-sm">&copy; 2026 焦梓睿。 All rights reserved.备案号：海外服务器，无需备案</p>
-        <div class="flex flex-wrap items-center gap-6 mt-4 md:mt-0">
-            <a href="about.html" class="text-gray-400 hover:text-indigo-600 text-sm transition-colors">关于我们</a>
-            <a href="friends.html" class="text-gray-400 hover:text-indigo-600 text-sm transition-colors">友情链接</a>
-            <a href="xie.html" class="text-gray-400 hover:text-indigo-600 text-sm transition-colors">用户协议</a>
-            <a href="yin.html" class="text-gray-400 hover:text-indigo-600 text-sm transition-colors">隐私政策</a>
-            <a href="https://github.com/ziruijiao" class="text-gray-400 hover:text-gray-500"><i class="fa-brands fa-github text-xl"></i></a>
+<footer class="surface-background-white border-width-top-1 color-border-gray-200 spacing-margin-top-auto">
+    <div class="dimension-max-width-7xl spacing-margin-inline-auto spacing-padding-block-8 spacing-padding-inline-4 responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 layout-flex layout-flex-column responsive-medium-layout-flex-row layout-justify-between layout-align-center">
+        <p class="color-text-gray-500 typography-size-sm">&copy; 2026 焦梓睿。 All rights reserved.备案号：海外服务器，无需备案</p>
+        <div class="layout-flex layout-flex-wrap layout-align-center layout-gap-6 spacing-margin-top-4 responsive-medium-spacing-margin-top-0">
+            <a href="about.html" class="color-text-gray-400 interaction-hover-color-text-indigo-600 typography-size-sm motion-transition-colors">关于我们</a>
+            <a href="friends.html" class="color-text-gray-400 interaction-hover-color-text-indigo-600 typography-size-sm motion-transition-colors">友情链接</a>
+            <a href="xie.html" class="color-text-gray-400 interaction-hover-color-text-indigo-600 typography-size-sm motion-transition-colors">用户协议</a>
+            <a href="yin.html" class="color-text-gray-400 interaction-hover-color-text-indigo-600 typography-size-sm motion-transition-colors">隐私政策</a>
+            <a href="https://github.com/ziruijiao" class="color-text-gray-400 interaction-hover-color-text-gray-500"><i class="fa-brands fa-github typography-size-xl"></i></a>
         </div>
     </div>
 </footer>
