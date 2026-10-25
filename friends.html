@@ -31,7 +31,7 @@
 
 
     <!-- 主内容区域 -->
-    <main class="layout-flex-grow dimension-max-width-7xl spacing-margin-inline-auto spacing-padding-inline-4 responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 spacing-padding-block-12 dimension-width-full">
+    <main class="layout-flex-grow site-container page-gutter responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 spacing-padding-block-12 dimension-width-full">
         
         <!-- 标题与介绍 -->
         <div class="typography-align-center spacing-margin-bottom-12 motion-animation-fade-in">
@@ -56,8 +56,8 @@
     </main>
 
     <!-- 页脚 -->
-<footer class="surface-background-white border-width-top-1 color-border-gray-200 spacing-margin-top-auto">
-    <div class="dimension-max-width-7xl spacing-margin-inline-auto spacing-padding-block-8 spacing-padding-inline-4 responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 layout-flex layout-flex-column responsive-medium-layout-flex-row layout-justify-between layout-align-center">
+<footer class="content-panel border-width-top-1 color-border-gray-200 spacing-margin-top-auto">
+    <div class="site-container spacing-padding-block-8 page-gutter responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 layout-flex layout-flex-column responsive-medium-layout-flex-row layout-justify-between layout-align-center">
         <p class="color-text-gray-500 typography-size-sm">&copy; 2026 焦梓睿。 All rights reserved.备案号：海外服务器，无需备案</p>
         <div class="layout-flex layout-flex-wrap layout-align-center layout-gap-6 spacing-margin-top-4 responsive-medium-spacing-margin-top-0">
             <a href="about.html" class="color-text-gray-400 interaction-hover-color-text-indigo-600 typography-size-sm motion-transition-colors">关于我们</a>
@@ -74,13 +74,13 @@
         <!-- 背景遮罩 -->
         <div class="position-fixed position-inset-0 surface-background-gray-500 surface-background-opacity-75 motion-transition-opacity modal-backdrop" onclick="closeModal()"></div>
 
-        <div class="layout-flex layout-align-end layout-justify-center dimension-min-height-screen spacing-padding-top-4 spacing-padding-inline-4 spacing-padding-bottom-20 typography-align-center responsive-small-layout-block responsive-small-spacing-padding-0">
+        <div class="layout-flex layout-align-end layout-justify-center dimension-min-height-screen spacing-padding-top-4 page-gutter spacing-padding-bottom-20 typography-align-center responsive-small-layout-block responsive-small-spacing-padding-0">
             <!-- 垂直居中辅助 -->
             <span class="visibility-hidden responsive-small-layout-inline-block responsive-small-typography-align-middle responsive-small-dimension-height-screen" aria-hidden="true">&#8203;</span>
 
             <!-- 模态框面板 -->
-            <div class="layout-inline-block typography-align-bottom surface-background-white surface-radius-2xl typography-align-left layout-overflow-hidden effect-shadow-xl motion-transform motion-transition-all responsive-small-spacing-margin-block-8 responsive-small-typography-align-middle responsive-small-dimension-max-width-lg dimension-width-full">
-                <div class="surface-background-white spacing-padding-inline-4 spacing-padding-top-5 spacing-padding-bottom-4 responsive-small-spacing-padding-6 responsive-small-spacing-padding-bottom-4">
+            <div class="layout-inline-block typography-align-bottom content-panel surface-radius-2xl typography-align-left layout-overflow-hidden effect-shadow-xl motion-transform motion-transition-all responsive-small-spacing-margin-block-8 responsive-small-typography-align-middle responsive-small-dimension-max-width-lg dimension-width-full">
+                <div class="content-panel page-gutter spacing-padding-top-5 spacing-padding-bottom-4 responsive-small-spacing-padding-6 responsive-small-spacing-padding-bottom-4">
                     <div class="responsive-small-layout-flex responsive-small-layout-align-start">
                         <div class="spacing-margin-inline-auto layout-flex-no-shrink layout-flex layout-align-center layout-justify-center dimension-height-12 dimension-width-12 surface-radius-full surface-background-indigo-100 responsive-small-spacing-margin-inline-0 responsive-small-dimension-height-10 responsive-small-dimension-width-10">
                             <i class="fa-solid fa-circle-info color-text-indigo-600"></i>
@@ -112,11 +112,11 @@
                         </div>
                     </div>
                 </div>
-                <div class="surface-background-gray-50 spacing-padding-inline-4 spacing-padding-block-3 responsive-small-spacing-padding-inline-6 responsive-small-layout-flex responsive-small-layout-flex-row-reverse">
-                    <button type="button" class="dimension-width-full layout-inline-flex layout-justify-center surface-radius-md border-width-1 color-border-transparent effect-shadow-sm spacing-padding-inline-4 spacing-padding-block-2 surface-background-indigo-600 typography-size-base typography-medium color-text-white interaction-hover-surface-background-indigo-700 interaction-focus-outline-none interaction-focus-effect-ring-2 interaction-focus-effect-ring-offset-2 interaction-focus-effect-ring-indigo-500 responsive-small-spacing-margin-left-3 responsive-small-dimension-width-auto responsive-small-typography-size-sm" onclick="copyQQ()">
+                <div class="surface-background-gray-50 page-gutter spacing-padding-block-3 responsive-small-spacing-padding-inline-6 responsive-small-layout-flex responsive-small-layout-flex-row-reverse">
+                    <button type="button" class="dimension-width-full layout-inline-flex layout-justify-center surface-radius-md border-width-1 color-border-transparent effect-shadow-sm page-gutter spacing-padding-block-2 surface-background-indigo-600 typography-size-base typography-medium color-text-white interaction-hover-surface-background-indigo-700 interaction-focus-outline-none interaction-focus-effect-ring-2 interaction-focus-effect-ring-offset-2 interaction-focus-effect-ring-indigo-500 responsive-small-spacing-margin-left-3 responsive-small-dimension-width-auto responsive-small-typography-size-sm" onclick="copyQQ()">
                         复制 QQ 号
                     </button>
-                    <button type="button" class="spacing-margin-top-3 dimension-width-full layout-inline-flex layout-justify-center surface-radius-md border-width-1 color-border-gray-300 effect-shadow-sm spacing-padding-inline-4 spacing-padding-block-2 surface-background-white typography-size-base typography-medium color-text-gray-700 interaction-hover-surface-background-gray-50 interaction-focus-outline-none interaction-focus-effect-ring-2 interaction-focus-effect-ring-offset-2 interaction-focus-effect-ring-indigo-500 responsive-small-spacing-margin-top-0 responsive-small-spacing-margin-left-3 responsive-small-dimension-width-auto responsive-small-typography-size-sm" onclick="closeModal()">
+                    <button type="button" class="spacing-margin-top-3 dimension-width-full layout-inline-flex layout-justify-center surface-radius-md border-width-1 color-border-gray-300 effect-shadow-sm page-gutter spacing-padding-block-2 content-panel typography-size-base typography-medium color-text-gray-700 interaction-hover-surface-background-gray-50 interaction-focus-outline-none interaction-focus-effect-ring-2 interaction-focus-effect-ring-offset-2 interaction-focus-effect-ring-indigo-500 responsive-small-spacing-margin-top-0 responsive-small-spacing-margin-left-3 responsive-small-dimension-width-auto responsive-small-typography-size-sm" onclick="closeModal()">
                         关闭
                     </button>
                 </div>
@@ -176,7 +176,7 @@
 
             links.forEach((link, index) => {
                 const card = document.createElement('div');
-                card.className = 'surface-background-white surface-radius-xl effect-shadow-sm border-width-1 color-border-gray-100 spacing-padding-6 motion-transition-all motion-duration-300 card-hover motion-animation-fade-in layout-flex layout-flex-column dimension-height-full';
+                card.className = 'content-panel surface-radius-xl effect-shadow-sm border-width-1 color-border-gray-100 spacing-padding-6 motion-transition-all motion-duration-300 card-hover motion-animation-fade-in layout-flex layout-flex-column dimension-height-full';
                 card.style.animationDelay = `${index * 0.1}s`;
                 const tagsHtml = link.tags.map(tag => 
                     `<span class="layout-inline-flex layout-align-center spacing-padding-inline-2.5 spacing-padding-block-0.5 surface-radius-full typography-size-xs typography-medium surface-background-indigo-50 color-text-indigo-700 spacing-margin-right-2">${tag}</span>`

@@ -6,7 +6,6 @@
     <title>日历午后助手</title>
     <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="assets/css/site-styles.css">
-    <!-- 避免第三方黑盒存在漏洞或其他问题，选用自定义 CSS ，考虑到成员命名习惯，选用和Tailwind一样的命名风格-->
     <style>
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
@@ -66,11 +65,11 @@
             overflow-x: hidden;
         }
         body main,
-        body header > .dimension-max-width-7xl,
-        body footer > .dimension-max-width-7xl,
+        body header > .site-container,
+        body footer > .site-container,
         body #hero,
         body section[id],
-        body .dimension-max-width-7xl.block-card {
+        body .site-container.block-card {
             max-width: none;
             width: 100%;
             min-width: 0;
@@ -182,8 +181,8 @@
     </div>
 </div>
 <!-- 头部导航 -->
-<header class="surface-background-white effect-shadow-sm position-sticky position-top-0 layer-40">
-    <div class="dimension-max-width-7xl spacing-margin-inline-auto spacing-padding-inline-4 responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 dimension-height-16 layout-flex layout-align-center layout-justify-between position-relative">
+<header class="content-panel effect-shadow-sm position-sticky position-top-0 layer-40">
+    <div class="site-container page-gutter responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 dimension-height-16 layout-flex layout-align-center layout-justify-between position-relative">
         <div class="layout-flex layout-align-center layout-stack-horizontal-2">
             <i class="fa-solid fa-calendar-days color-text-indigo-600 typography-size-2xl"></i>
             <h1 class="typography-size-xl typography-bold color-text-gray-900 typography-letter-spacing-tight">日历午后</h1>
@@ -191,7 +190,7 @@
         <button type="button" id="mobile-menu-toggle" class="responsive-medium-visibility-hidden layout-inline-flex layout-align-center layout-justify-center spacing-padding-2 color-text-gray-600 interaction-hover-color-text-indigo-600 interaction-focus-outline-none interaction-focus-effect-ring-2 interaction-focus-effect-ring-indigo-500 surface-radius-md" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primary-navigation">
             <i class="fa-solid fa-bars typography-size-xl" aria-hidden="true"></i>
         </button>
-        <nav id="primary-navigation" class="visibility-hidden responsive-medium-layout-flex layout-flex-column responsive-medium-layout-flex-row position-absolute responsive-medium-position-static position-top-full position-left-0 position-right-0 layer-50 responsive-medium-layer-auto surface-background-white responsive-medium-surface-background-transparent effect-shadow-md responsive-medium-effect-shadow-none spacing-padding-inline-4 responsive-medium-spacing-padding-inline-0 spacing-padding-block-3 responsive-medium-spacing-padding-block-0 layout-stack-vertical-4 responsive-medium-layout-stack-vertical-0 responsive-medium-layout-stack-horizontal-8">
+        <nav id="primary-navigation" class="visibility-hidden responsive-medium-layout-flex layout-flex-column responsive-medium-layout-flex-row position-absolute responsive-medium-position-static position-top-full position-left-0 position-right-0 layer-50 responsive-medium-layer-auto content-panel responsive-medium-surface-background-transparent effect-shadow-md responsive-medium-effect-shadow-none page-gutter responsive-medium-spacing-padding-inline-0 spacing-padding-block-3 responsive-medium-spacing-padding-block-0 layout-stack-vertical-4 responsive-medium-layout-stack-vertical-0 responsive-medium-layout-stack-horizontal-8">
             <a href="#hero" class="color-text-gray-500 interaction-hover-color-text-indigo-600 motion-transition-colors">首页</a>
             <a href="#intro" class="color-text-gray-500 interaction-hover-color-text-indigo-600 motion-transition-colors">主要介绍</a>
             <a href="#reviews" class="color-text-gray-500 interaction-hover-color-text-indigo-600 motion-transition-colors">用户评价</a>
@@ -203,7 +202,7 @@
 <section id="hero" class="position-relative dimension-min-height-420px surface-background-size-cover surface-background-position-center layout-flex layout-align-center" style="background-image:url('https://picui.ogmua.cn/s1/2026/08/18/6a841b024906e.webp');">
     <!-- 半透明遮罩，保证文字可读性，不要删除 -->
     <div class="position-absolute position-inset-0 surface-background-black-opacity-45"></div>
-    <div class="position-relative layer-10 dimension-max-width-7xl spacing-margin-inline-auto dimension-width-full spacing-padding-inline-4 responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 spacing-padding-block-16 motion-animation-fade-in">
+    <div class="position-relative layer-10 site-container dimension-width-full page-gutter responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 spacing-padding-block-16 motion-animation-fade-in">
         <div class="typography-align-center color-text-white">
             <div class="typography-size-5xl responsive-medium-typography-size-6xl typography-extrabold spacing-margin-bottom-4">日历午后助手</div>
             <p class="typography-size-xl responsive-medium-typography-size-2xl effect-opacity-90 dimension-max-width-2xl spacing-margin-inline-auto">
@@ -218,9 +217,9 @@
         </div>
     </div>
 </section>
-<main class="layout-flex-grow surface-background-gray-50 spacing-padding-inline-4 responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8">
+<main class="layout-flex-grow surface-background-gray-50 page-gutter responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8">
     <!-- =========板块1：主要介绍 独立卡片 ========= -->
-    <section id="intro" class="dimension-max-width-7xl spacing-margin-inline-auto surface-background-white surface-radius-2xl effect-shadow-sm spacing-padding-6 spacing-margin-bottom-8">
+    <section id="intro" class="site-container content-panel surface-radius-2xl effect-shadow-sm spacing-padding-6 spacing-margin-bottom-8">
         <div class="typography-align-center motion-animation-fade-in">
             <h2 class="typography-size-3xl typography-bold color-text-gray-900 spacing-margin-bottom-3">日历午后是什么</h2>
             <p class="color-text-gray-600 max-w‑3xl spacing-margin-inline-auto">riliwuhou.de5.net是一款轻量化云端检索工具站点，核心依托云端部署的高质量标准答案数据库运行。使用者只需在页面输入具体问题，系统会在底层资源库中精准检索匹配，直接调取沉淀好的优质内容反馈，无需复杂操作，响应速度快，适合快速查询各类标准化问题答案。</p>
@@ -229,7 +228,7 @@
 
     <!-- =========板块2：用户评价 完全独立新卡片，和上面分开 ========= -->
          <!-- 这里alt因为现在已经有首个字符兜底机制故留空，为避免部分旧设备旧api无法兼容保留，请勿删除或增加 -->
-    <section id="reviews" class="dimension-max-width-7xl spacing-margin-inline-auto surface-background-white surface-radius-2xl effect-shadow-sm spacing-padding-6 spacing-margin-bottom-8">
+    <section id="reviews" class="site-container content-panel surface-radius-2xl effect-shadow-sm spacing-padding-6 spacing-margin-bottom-8">
         <h3 class="typography-size-2xl typography-bold color-text-gray-800 spacing-margin-bottom-6 typography-align-center">用户评价</h3>
         <div class="layout-grid layout-grid-columns-1 responsive-medium-layout-grid-columns-3 layout-gap-6">
             <!-- 评价1：头像 + 用户名 + 评价文本 -->
@@ -269,7 +268,7 @@
     </section>
 
     <!-- 功能介绍区块 -->
-    <section id="feature" class="dimension-max-width-7xl spacing-margin-inline-auto surface-background-white surface-radius-2xl effect-shadow-sm spacing-padding-6 spacing-margin-bottom-8">
+    <section id="feature" class="site-container content-panel surface-radius-2xl effect-shadow-sm spacing-padding-6 spacing-margin-bottom-8">
         <div class="typography-align-center spacing-margin-bottom-10 motion-animation-fade-in">
             <h2 class="typography-size-3xl typography-bold color-text-gray-900 spacing-margin-bottom-3">功能介绍</h2>
             <p class="color-text-gray-600"><span class="color-text-gray-400">我们的优点</span></p>
@@ -289,11 +288,11 @@
             </div>
         </div>
     </section>
-    <div class="dimension-max-width-7xl spacing-margin-inline-auto block-card">
+    <div class="site-container block-card">
         <h1>把零散的信息诉求，交给浏览器一键完成。</h1>
         <p class="desc-text">这就是日历午后的价值：产品不会主动推送干扰，仅在需要时出现，为问题提供高效的信息解决方案。</p>
     </div>
-    <div class="dimension-max-width-7xl spacing-margin-inline-auto block-card launch-wrap">
+    <div class="site-container block-card launch-wrap">
         <div>
             <div class="launch-eyebrow">READY TO LAUNCH</div>
             <h1>即将开启日历午后v4.0</h1>
@@ -306,8 +305,8 @@
         </div>
     </div>
     <!-- 此处api板块已经消失 请注意识别 -->
-    <section id="contact" class="dimension-max-width-7xl spacing-margin-inline-auto spacing-margin-bottom-8">
-        <div class="surface-background-white surface-radius-xl effect-shadow-sm border-width-1 color-border-gray-100 spacing-padding-6 motion-animation-fade-in">
+    <section id="contact" class="site-container spacing-margin-bottom-8">
+        <div class="content-panel surface-radius-xl effect-shadow-sm border-width-1 color-border-gray-100 spacing-padding-6 motion-animation-fade-in">
             <h3 class="typography-size-xl typography-bold color-text-gray-900 spacing-margin-bottom-6 typography-align-center">联系我们</h3>
             <div class="layout-grid layout-grid-columns-1 responsive-small-layout-grid-columns-2 layout-gap-6">
                 <a href="https://github.com/ziruijiao" target="_blank" rel="noopener noreferrer" class="layout-flex layout-align-center layout-stack-horizontal-4 spacing-padding-4 surface-radius-lg interaction-hover-surface-background-gray-50 motion-transition-colors">
@@ -329,8 +328,8 @@
     </section>
 </main>
 <!-- 页脚，4.0公测改为版本选择，跳转choose.html -->
-<footer class="surface-background-white border-width-top-1 color-border-gray-200 spacing-margin-top-auto">
-    <div class="dimension-max-width-7xl spacing-margin-inline-auto spacing-padding-block-8 spacing-padding-inline-4 responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 layout-flex layout-flex-column responsive-medium-layout-flex-row layout-justify-between layout-align-center">
+<footer class="content-panel border-width-top-1 color-border-gray-200 spacing-margin-top-auto">
+    <div class="site-container spacing-padding-block-8 page-gutter responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 layout-flex layout-flex-column responsive-medium-layout-flex-row layout-justify-between layout-align-center">
         <p class="color-text-gray-500 typography-size-sm">&copy; 2026 焦梓睿。 All rights reserved.备案号：海外服务器，无需备案</p>
         <div class="layout-flex layout-flex-wrap layout-align-center layout-gap-6 spacing-margin-top-4 responsive-medium-spacing-margin-top-0">
             <a href="banquan.html" class="color-text-gray-400 interaction-hover-color-text-indigo-600 typography-size-sm motion-transition-colors">版权声明</a>
@@ -346,10 +345,10 @@
 <!-- QQ模态框，原样复制 -->
 <div id="qq-modal" class="position-fixed position-inset-0 layer-50 visibility-hidden layout-overflow-y-auto" aria-labelledby="qq-modal-title" role="dialog" aria-modal="true">
     <div class="position-fixed position-inset-0 surface-background-gray-500 surface-background-opacity-75 motion-transition-opacity" onclick="closeQQModal()"></div>
-    <div class="layout-flex layout-align-end layout-justify-center dimension-min-height-screen spacing-padding-top-4 spacing-padding-inline-4 spacing-padding-bottom-20 typography-align-center responsive-small-layout-block responsive-small-spacing-padding-0">
+    <div class="layout-flex layout-align-end layout-justify-center dimension-min-height-screen spacing-padding-top-4 page-gutter spacing-padding-bottom-20 typography-align-center responsive-small-layout-block responsive-small-spacing-padding-0">
         <span class="visibility-hidden responsive-small-layout-inline-block responsive-small-typography-align-middle responsive-small-dimension-height-screen" aria-hidden="true">&#8203;</span>
-        <div class="layout-inline-block typography-align-bottom surface-background-white surface-radius-2xl typography-align-left layout-overflow-hidden effect-shadow-xl motion-transform motion-transition-all responsive-small-spacing-margin-block-8 responsive-small-typography-align-middle responsive-small-dimension-max-width-lg dimension-width-full">
-            <div class="surface-background-white spacing-padding-inline-4 spacing-padding-top-5 spacing-padding-bottom-4 responsive-small-spacing-padding-6 responsive-small-spacing-padding-bottom-4">
+        <div class="layout-inline-block typography-align-bottom content-panel surface-radius-2xl typography-align-left layout-overflow-hidden effect-shadow-xl motion-transform motion-transition-all responsive-small-spacing-margin-block-8 responsive-small-typography-align-middle responsive-small-dimension-max-width-lg dimension-width-full">
+            <div class="content-panel page-gutter spacing-padding-top-5 spacing-padding-bottom-4 responsive-small-spacing-padding-6 responsive-small-spacing-padding-bottom-4">
                 <div class="responsive-small-layout-flex responsive-small-layout-align-start">
                     <div class="spacing-margin-inline-auto layout-flex-no-shrink layout-flex layout-align-center layout-justify-center dimension-height-12 dimension-width-12 surface-radius-full surface-background-indigo-100 responsive-small-spacing-margin-inline-0 responsive-small-dimension-height-10 responsive-small-dimension-width-10">
                         <i class="fa-solid fa-circle-info color-text-indigo-600"></i>
@@ -363,11 +362,11 @@
                     </div>
                 </div>
             </div>
-            <div class="surface-background-gray-50 spacing-padding-inline-4 spacing-padding-block-3 responsive-small-spacing-padding-inline-6 responsive-small-layout-flex responsive-small-layout-flex-row-reverse">
-                <button type="button" class="dimension-width-full layout-inline-flex layout-justify-center surface-radius-md border-width-1 color-border-transparent effect-shadow-sm spacing-padding-inline-4 spacing-padding-block-2 surface-background-indigo-600 typography-size-base typography-medium color-text-white interaction-hover-surface-background-indigo-700 interaction-focus-outline-none interaction-focus-effect-ring-2 interaction-focus-effect-ring-offset-2 interaction-focus-effect-ring-indigo-500 responsive-small-spacing-margin-left-3 responsive-small-dimension-width-auto responsive-small-typography-size-sm" onclick="copyQQ()">
+            <div class="surface-background-gray-50 page-gutter spacing-padding-block-3 responsive-small-spacing-padding-inline-6 responsive-small-layout-flex responsive-small-layout-flex-row-reverse">
+                <button type="button" class="dimension-width-full layout-inline-flex layout-justify-center surface-radius-md border-width-1 color-border-transparent effect-shadow-sm page-gutter spacing-padding-block-2 surface-background-indigo-600 typography-size-base typography-medium color-text-white interaction-hover-surface-background-indigo-700 interaction-focus-outline-none interaction-focus-effect-ring-2 interaction-focus-effect-ring-offset-2 interaction-focus-effect-ring-indigo-500 responsive-small-spacing-margin-left-3 responsive-small-dimension-width-auto responsive-small-typography-size-sm" onclick="copyQQ()">
                     复制 QQ 号
                 </button>
-                <button type="button" class="spacing-margin-top-3 dimension-width-full layout-inline-flex layout-justify-center surface-radius-md border-width-1 color-border-gray-300 effect-shadow-sm spacing-padding-inline-4 spacing-padding-block-2 surface-background-white typography-size-base typography-medium color-text-gray-700 interaction-hover-surface-background-gray-50 interaction-focus-outline-none interaction-focus-effect-ring-2 interaction-focus-effect-ring-offset-2 interaction-focus-effect-ring-indigo-500 responsive-small-spacing-margin-top-0 responsive-small-spacing-margin-left-3 responsive-small-dimension-width-auto responsive-small-typography-size-sm" onclick="closeQQModal()">
+                <button type="button" class="spacing-margin-top-3 dimension-width-full layout-inline-flex layout-justify-center surface-radius-md border-width-1 color-border-gray-300 effect-shadow-sm page-gutter spacing-padding-block-2 content-panel typography-size-base typography-medium color-text-gray-700 interaction-hover-surface-background-gray-50 interaction-focus-outline-none interaction-focus-effect-ring-2 interaction-focus-effect-ring-offset-2 interaction-focus-effect-ring-indigo-500 responsive-small-spacing-margin-top-0 responsive-small-spacing-margin-left-3 responsive-small-dimension-width-auto responsive-small-typography-size-sm" onclick="closeQQModal()">
                     关闭
                 </button>
             </div>

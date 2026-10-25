@@ -25,8 +25,8 @@
 </head>
 <body class="surface-background-gray-50 color-text-gray-800 typography-sans dimension-min-height-screen layout-flex layout-flex-column">
     <!-- 完全复用friends.html的头部导航，保证站点导航体验完全统一 -->
-    <header class="surface-background-white effect-shadow-sm position-sticky position-top-0 layer-40">
-        <div class="dimension-max-width-7xl spacing-margin-inline-auto spacing-padding-inline-4 responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 dimension-height-16 layout-flex layout-align-center layout-justify-between position-relative">
+    <header class="content-panel effect-shadow-sm position-sticky position-top-0 layer-40">
+        <div class="site-container page-gutter responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 dimension-height-16 layout-flex layout-align-center layout-justify-between position-relative">
             <div class="layout-flex layout-align-center layout-stack-horizontal-2">
                 <i class="fa-solid fa-calendar-days color-text-indigo-600 typography-size-2xl"></i>
                 <h1 class="typography-size-xl typography-bold color-text-gray-900 typography-letter-spacing-tight">日历午后</h1>
@@ -34,7 +34,7 @@
             <button type="button" id="mobile-menu-toggle" class="responsive-medium-visibility-hidden layout-inline-flex layout-align-center layout-justify-center spacing-padding-2 color-text-gray-600 interaction-hover-color-text-indigo-600 interaction-focus-outline-none interaction-focus-effect-ring-2 interaction-focus-effect-ring-indigo-500 surface-radius-md" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primary-navigation">
                 <i class="fa-solid fa-bars typography-size-xl" aria-hidden="true"></i>
             </button>
-            <nav id="primary-navigation" class="visibility-hidden responsive-medium-layout-flex layout-flex-column responsive-medium-layout-flex-row position-absolute responsive-medium-position-static position-top-full position-left-0 position-right-0 layer-50 responsive-medium-layer-auto surface-background-white responsive-medium-surface-background-transparent effect-shadow-md responsive-medium-effect-shadow-none spacing-padding-inline-4 responsive-medium-spacing-padding-inline-0 spacing-padding-block-3 responsive-medium-spacing-padding-block-0 layout-stack-vertical-4 responsive-medium-layout-stack-vertical-0 responsive-medium-layout-stack-horizontal-8">
+            <nav id="primary-navigation" class="visibility-hidden responsive-medium-layout-flex layout-flex-column responsive-medium-layout-flex-row position-absolute responsive-medium-position-static position-top-full position-left-0 position-right-0 layer-50 responsive-medium-layer-auto content-panel responsive-medium-surface-background-transparent effect-shadow-md responsive-medium-effect-shadow-none page-gutter responsive-medium-spacing-padding-inline-0 spacing-padding-block-3 responsive-medium-spacing-padding-block-0 layout-stack-vertical-4 responsive-medium-layout-stack-vertical-0 responsive-medium-layout-stack-horizontal-8">
                 <a href="#" class="color-text-indigo-600 typography-medium">首页</a>
                 <a href="https://riliwuhou.de5.net/friends.html" class="color-text-gray-500 interaction-hover-color-text-indigo-600 motion-transition-colors">友情链接</a>
                 <a href="https://riliwuhou.de5.net/about.html" class="color-text-gray-500 interaction-hover-color-text-indigo-600 motion-transition-colors">关于本站</a>
@@ -42,7 +42,7 @@
         </div>
     </header>
     <!-- 主内容区域，使用和友链页完全一致的容器规范 -->
-    <main class="layout-flex-grow dimension-max-width-7xl spacing-margin-inline-auto spacing-padding-inline-4 responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 spacing-padding-block-12 dimension-width-full">
+    <main class="layout-flex-grow site-container page-gutter responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 spacing-padding-block-12 dimension-width-full">
         <!-- 标题与介绍区域 -->
         <div class="typography-align-center spacing-margin-bottom-12 motion-animation-fade-in">
             <div class="logo typography-size-6xl surface-background-gradient-to-r surface-gradient-start-indigo-600 surface-gradient-end-indigo-500 typography-background-clip-text color-text-transparent typography-bold spacing-margin-bottom-4">日历午后助手</div>
@@ -87,7 +87,7 @@
         <!-- 版本选择卡片区域，复用全站统一的卡片样式 -->
         <div class="layout-grid layout-grid-columns-1 responsive-medium-layout-grid-columns-2 layout-gap-8 dimension-max-width-4xl spacing-margin-inline-auto spacing-margin-bottom-16">
             <!-- 2.0版本卡片 -->
-            <div class="surface-background-white surface-radius-xl effect-shadow-sm border-width-1 color-border-gray-100 spacing-padding-6 motion-transition-all motion-duration-300 card-hover motion-animation-fade-in layout-flex layout-flex-column dimension-height-full" style="animation-delay: 0.2s;">
+            <div class="content-panel surface-radius-xl effect-shadow-sm border-width-1 color-border-gray-100 spacing-padding-6 motion-transition-all motion-duration-300 card-hover motion-animation-fade-in layout-flex layout-flex-column dimension-height-full" style="animation-delay: 0.2s;">
                 <h3 class="typography-size-2xl typography-bold color-text-gray-900 spacing-margin-bottom-2">日历午后 2.0</h3>
                 <p class="color-text-gray-600 spacing-margin-bottom-4">基础助手版本</p>
                 <ul class="layout-stack-vertical-3 typography-size-sm color-text-gray-600 spacing-margin-bottom-6 layout-flex-grow">
@@ -117,7 +117,7 @@
                 </a>
             </div>
             <!-- 3.0版本卡片 -->
-            <div class="surface-background-white surface-radius-xl effect-shadow-sm border-width-1 color-border-gray-100 spacing-padding-6 motion-transition-all motion-duration-300 card-hover motion-animation-fade-in layout-flex layout-flex-column dimension-height-full" style="animation-delay: 0.3s;">
+            <div class="content-panel surface-radius-xl effect-shadow-sm border-width-1 color-border-gray-100 spacing-padding-6 motion-transition-all motion-duration-300 card-hover motion-animation-fade-in layout-flex layout-flex-column dimension-height-full" style="animation-delay: 0.3s;">
                 <h3 class="typography-size-2xl typography-bold color-text-gray-900 spacing-margin-bottom-2">日历午后 3.1</h3>
                 <p class="color-text-gray-600 spacing-margin-bottom-4">增强助手版本</p>
                 <ul class="layout-stack-vertical-3 typography-size-sm color-text-gray-600 spacing-margin-bottom-6 layout-flex-grow">
@@ -152,8 +152,8 @@
             </div>
         </div>
     </main>
-    <footer class="surface-background-white border-width-top-1 color-border-gray-200 spacing-margin-top-auto">
-        <div class="dimension-max-width-7xl spacing-margin-inline-auto spacing-padding-block-8 spacing-padding-inline-4 responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 layout-flex layout-flex-column responsive-medium-layout-flex-row layout-justify-between layout-align-center">
+    <footer class="content-panel border-width-top-1 color-border-gray-200 spacing-margin-top-auto">
+        <div class="site-container spacing-padding-block-8 page-gutter responsive-small-spacing-padding-inline-6 responsive-large-spacing-padding-inline-8 layout-flex layout-flex-column responsive-medium-layout-flex-row layout-justify-between layout-align-center">
             <p class="color-text-gray-500 typography-size-sm">&copy; 2026 焦梓睿。 All rights reserved.</p>
             <div class="layout-flex layout-flex-wrap layout-align-center layout-gap-6 spacing-margin-top-4 responsive-medium-spacing-margin-top-0">
                 <a href="https://v4.riliwuhou.de5.net/" class="color-text-gray-400 interaction-hover-color-text-indigo-600 typography-size-sm motion-transition-colors">4.0公测</a>
