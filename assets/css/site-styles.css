@@ -139,7 +139,7 @@ p {
 .dimension-max-width-2xl { max-width: 42rem; }
 .dimension-max-width-3xl { max-width: 48rem; }
 .dimension-max-width-4xl { max-width: 56rem; }
-.dimension-max-width-7xl { max-width: 80rem; }
+.site-container { max-width: 80rem; margin-left: auto; margin-right: auto; }
 .dimension-max-width-lg { max-width: 32rem; }
 
 .motion-transform { transform: translate(var(--translate-x, 0), var(--translate-y, 0)) rotate(var(--rotate, 0)); }
@@ -166,7 +166,7 @@ p {
 .spacing-padding-8 { padding: 2rem; }
 .spacing-padding-inline-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
 .spacing-padding-inline-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
-.spacing-padding-inline-4 { padding-left: 1rem; padding-right: 1rem; }
+.page-gutter { padding-left: 1rem; padding-right: 1rem; }
 .spacing-padding-inline-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
 .spacing-padding-inline-8 { padding-left: 2rem; padding-right: 2rem; }
 .spacing-padding-top-4 { padding-top: 1rem; }
@@ -196,7 +196,7 @@ p {
 .border-width-top-1 { border-top-width: 1px; }
 .color-border-transparent { border-color: transparent; }
 
-.surface-background-white { background-color: #fff; }
+.content-panel { background-color: #fff; }
 .surface-background-black-opacity-45 { background-color: rgb(0 0 0 / 45%); }
 .surface-background-gray-50 { background-color: #f9fafb; }
 .surface-background-gray-500 { background-color: rgb(107 114 128 / var(--bg-opacity, 1)); }
