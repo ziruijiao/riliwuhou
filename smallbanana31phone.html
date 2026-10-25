@@ -1035,16 +1035,23 @@ const MsgRenderer = {
         header.className = "message-header";
         const avatar = document.createElement("img");
         avatar.className = `message-avatar ${senderType === 'user' ? 'user-avatar' : 'bot-avatar'}`;
-        avatar.src = senderType === 'user' 
-            ? 'https://picui.ogmua.cn/s1/2026/08/08/6a772ba596015.webp' 
-            : 'https://picui.ogmua.cn/s1/2026/08/08/6a772ba596015.webp';
-        avatar.onerror = function() {
-            this.style.display = 'none';
+        const showAvatarFallback = () => {
+            if (avatarFallbackShown) return;
+            avatarFallbackShown = true;
+            clearTimeout(avatarLoadTimeout);
+            avatar.style.display = 'none';
             const fallback = document.createElement("div");
             fallback.className = `message-avatar ${senderType === 'user' ? 'user-avatar' : 'bot-avatar'}`;
-            fallback.textContent = senderType === 'user' ? '我' : '午后';
+            fallback.textContent = senderType === 'user' ? '我' : '超';
             header.insertBefore(fallback, header.firstChild);
         };
+        let avatarFallbackShown = false;
+        const avatarLoadTimeout = setTimeout(showAvatarFallback, 3000);
+        avatar.onload = () => clearTimeout(avatarLoadTimeout);
+        avatar.onerror = showAvatarFallback;
+        avatar.src = senderType === 'user'
+            ? 'https://picui.ogmua.cn/s1/2026/08/08/6a772ba596015.webp'
+            : 'https://picui.ogmua.cn/s1/2026/08/08/6a772ba596015.webp';
         const senderName = document.createElement("div");
         senderName.className = "message-sender";
         senderName.textContent = senderType === 'user' ? "我" : "超级日历午后";
@@ -1475,6 +1482,30 @@ handleSend ();
 });
 input.focus ();
 document.getElementById ("initialTime").innerText = MsgRenderer.getNowTime ();
+});
+document.querySelectorAll('.message-header > img.message-avatar').forEach((avatar) => {
+    const header = avatar.parentElement;
+    const senderName = header.querySelector('.message-sender')?.textContent.trim() || '';
+    let settled = avatar.complete && avatar.naturalWidth > 0;
+    if (settled) return;
+
+    const showFallback = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeout);
+        avatar.style.display = 'none';
+        const fallback = document.createElement('div');
+        fallback.className = avatar.className;
+        const initial = Array.from(senderName)[0] || '?';
+        fallback.textContent = /^[a-z]$/i.test(initial) ? initial.toUpperCase() : initial;
+        header.insertBefore(fallback, avatar);
+    };
+    const timeout = setTimeout(showFallback, 3000);
+    avatar.addEventListener('load', () => {
+        settled = true;
+        clearTimeout(timeout);
+    }, { once: true });
+    avatar.addEventListener('error', showFallback, { once: true });
 });
 console.log ("©2026 焦梓睿 手机简化版 V3.1");</script>
 
