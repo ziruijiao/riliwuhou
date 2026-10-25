@@ -146,12 +146,24 @@
             width:48px;
             height:48px;
             border-radius:999px;
-            background:#cbd5e1;
+            object-fit:cover;
+        }
+        .review-avatar-wrap{
+            position:relative;
+            width:48px;
+            height:48px;
             flex-shrink:0;
+        }
+        .review-avatar-fallback{
+            position:absolute;
+            inset:0;
+            border-radius:999px;
+            background:#cbd5e1;
             display:flex;
             align-items:center;
             justify-content:center;
             color:#64748b;
+            font-weight:600;
         }
     </style>
     <link rel="icon" href="assets/logo.png" type="image/webp" />
@@ -220,7 +232,10 @@
             <!-- 评价1：头像 + 用户名 + 评价文本 -->
             <div class="review-card flex flex-col gap-3">
                 <div class="flex items-center gap-3">
-                    <img src="assets/zyz610.png" class="review-avatar object-cover">
+                    <span class="review-avatar-wrap">
+                        <img src="assets/zyz610.png" alt="" class="review-avatar" style="display:none">
+                        <span class="review-avatar-fallback" style="display:none"></span>
+                    </span>
                     <div class="font-semibold text-gray-800">zyz610</div>
                 </div>
                 <div class="text-gray-600 text-sm min-h-[80px]">日历午后 v4 这个站点真的很省心，https://riliwuhou.de5.net作为轻量化云端检索工具，不用繁琐设置，直接输入问题就可以查询。依托云端高质量数据库，返回的都是整理好的优质标准答案，响应速度很快，查标准化问题不用到处翻资料，打开网页就能用，日常快速检索非常合适。</div>
@@ -228,7 +243,10 @@
             <!-- 评价2 -->
             <div class="review-card flex flex-col gap-3">
                 <div class="flex items-center gap-3">
-                    <img src="assets/kenan.jpg" class="review-avatar object-cover">  
+                    <span class="review-avatar-wrap">
+                        <img src="assets/kenan.jpg" alt="" class="review-avatar" style="display:none">
+                        <span class="review-avatar-fallback" style="display:none"></span>
+                    </span>
                     <div class="font-semibold text-gray-800">名侦探柯南</div>
                 </div>
                 <div class="text-gray-600 text-sm min-h-[80px]">推荐日历午后 v4，一款轻量化云端检索站点。核心靠云端高质量标准答案库运行，无需复杂操作，输入问题精准检索，直接输出整理完毕的内容，加载响应快。适合快速查询标准化类问题，页面干净，拿来做速查工具非常顺手。</div>
@@ -236,7 +254,10 @@
             <!-- 评价3 -->
             <div class="review-card flex flex-col gap-3">
                 <div class="flex items-center gap-3">
-                    <img src="assets/hongjiachen.jpg" class="review-avatar object-cover">
+                    <span class="review-avatar-wrap">
+                        <img src="assets/hongjiachen.jpg" alt="" class="review-avatar" style="display:none">
+                        <span class="review-avatar-fallback" style="display:none"></span>
+                    </span>
                     <div class="font-semibold text-gray-800">洪嘉辰</div>
                 </div>
                 <div class="text-gray-600 text-sm min-h-[80px]">就是很好吧，焦梓睿做的，必须支持！👍</div>
@@ -357,6 +378,31 @@
 <script>
 // QQ弹窗逻辑
 const modal = document.getElementById('qq-modal');
+document.querySelectorAll('.review-avatar-wrap').forEach((wrapper) => {
+    const avatar = wrapper.querySelector('.review-avatar');
+    const fallback = wrapper.querySelector('.review-avatar-fallback');
+    const name = wrapper.parentElement.querySelector('.font-semibold')?.textContent.trim() || '';
+    const initial = Array.from(name)[0] || '?';
+    fallback.textContent = /^[a-z]$/i.test(initial) ? initial.toUpperCase() : initial;
+
+    let settled = false;
+    const timeout = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        fallback.style.display = 'flex';
+    }, 3000);
+
+    const showAvatar = () => {
+        if (settled || avatar.naturalWidth === 0) return;
+        settled = true;
+        clearTimeout(timeout);
+        avatar.style.display = 'block';
+    };
+    avatar.addEventListener('load', showAvatar, { once: true });
+    if (avatar.complete && avatar.naturalWidth > 0) {
+        showAvatar();
+    }
+});
 function openQQModal() {
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
